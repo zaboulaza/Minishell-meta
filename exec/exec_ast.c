@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/06 21:00:11 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/18 22:02:15 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	exec_ast(t_cmd *cmd, t_general *g)
 	else if (type == SUBSHELL)
 		exec_subshell(cmd, g);
 	free_all(g);
-	return (0);
+	return (g->status);
 }
 
 void	exec_and(t_cmd *cmd, t_general *g)
@@ -45,7 +45,7 @@ void	exec_and(t_cmd *cmd, t_general *g)
 	g->status = waitepid_and_status(pid1, g);
 	if (g->status != 0)
 	{
-		free_all(g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	pid2 = ft_fork();
@@ -66,20 +66,20 @@ void	exec_or(t_cmd *cmd, t_general *g)
 	if (pid1 == 0)
 	{
 		exec_ast(cmd->left, g);
-		free_all(g);
+		// free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid1, g);
 	if (g->status == 0)
 	{
-		free_all(g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	pid2 = ft_fork();
 	if (pid2 == 0)
 	{
 		exec_ast(cmd->right, g);
-		free_all(g);
+		// free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid2, g);
@@ -98,7 +98,7 @@ void	exec_pipe(t_cmd *cmd, t_general *g)
 		close(pipefd[0]);
 		(dup2(pipefd[1], 1), close(pipefd[1]));
 		exec_ast(cmd->left, g);
-		free_all(g);
+		// free_all_final(g);
 		exit(g->status);
 	}
 	pid2 = ft_fork();
@@ -107,7 +107,7 @@ void	exec_pipe(t_cmd *cmd, t_general *g)
 		close(pipefd[1]);
 		(dup2(pipefd[0], 0), close(pipefd[0]));
 		exec_ast(cmd->right, g);
-		free_all(g);
+		// free_all_final(g);
 		exit(g->status);
 	}
 	(close(pipefd[0]), close(pipefd[1]), waitepid_and_status(pid1, g));
@@ -122,13 +122,13 @@ void	exec_subshell(t_cmd *cmd, t_general *g)
 	if (pid == 0)
 	{	
 		g->one_line = ft_strdup(cmd->args[0]);
-		free_all(g);
+		free_all_final(g);
 		g->node = NULL;
 		g->cmd = NULL;
 		if (parsing_general(g, &g->tmp) == 1)
 		{
 			g->one_line = NULL;
-			free_all(g);
+			free_all_final(g);
 			exit(1);
 		}
 		free(g->one_line);

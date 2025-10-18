@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/17 18:07:00 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 22:24:40 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int	main(int ac, char **av, char **env)
 		g_signal_status = 0;
 		ft_signal();
 		g.one_line = readline("mini ✗ ");
-
 		if (g_signal_status != 0)
 		{
 			g.status = g_signal_status;
@@ -39,23 +38,24 @@ int	main(int ac, char **av, char **env)
 		if (!g.one_line)
 		{
 			printf("exit\n");
-			free_all(&g);
+			free_all_final(&g);
 			break ;
 		}
-		add_history(g.one_line);
-		if (*g.one_line)
+		if (is_blank_line(g.one_line))
 		{
-			if (parsing_general(&g, &g.tmp) == 1)
-				return (free_all(&g), printf("ftg\n"), 1);
-			if (exec(init_ast(g.cmd, false), &g) == 1)
-				return (free_all(&g), printf("chut\n"), 1);
-			if (g.signaled == 128 + SIGINT)
-				write(2, "\n", 1);
-			else if (g.signaled == 128 + SIGQUIT)
-				write(2, "Quit (core dumped)\n", 19);
 			free_all(&g);
+			continue ;
 		}
+		add_history(g.one_line);
+		if (parsing_general(&g, &g.tmp) == 1)
+			return (free_all_final(&g), 1);
+		if (exec(init_ast(g.cmd, false), &g) == 1)
+			return (free_all_final(&g), 1);
+		if (g.signaled == 128 + SIGINT)
+			write(2, "\n", 1);
+		else if (g.signaled == 128 + SIGQUIT)
+			write(2, "Quit (core dumped)\n", 19);
+		free_all(&g);
 	}
-	free_all(&g);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mini.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/17 18:11:12 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 20:19:48 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -304,17 +304,21 @@ void							clear_tmp(t_tmp **tmp);
 void							free_cmd(t_cmd *cmd);
 void							free_node(t_node *node);
 void							free_all(t_general *g);
+void							free_all_final(t_general *g);
 void							free_envlst(t_env *envlst);
 void							free_double(char **str);
 void							free_all_(char **tab);
 void							free_g(t_general *g);
 void							free_pwd(t_pwd *pwd);
+void							free_all_final(t_general *g);
 
 /*init*/
-void							creat_struct(t_general *g, int ac, char **av, char **env);
+void							creat_struct(t_general *g, int ac, char **av,
+									char **env);
 void							env_add_back(t_env **lst, t_env *new);
-t_env 							*new_env_node(char *key, char *value);
-t_env 							*env_to_envlst(char **envp);
+t_env							*new_env_node(char *key, char *value);
+t_env							*env_to_envlst(char **envp);
+int								is_blank_line(const char *s);
 /*BUILT INS*/
 void							exec_built_in(t_cmd *cmd, t_general *g);
 char							**lst_to_envp(t_env *lst);
@@ -329,7 +333,8 @@ int								get_env(t_general *g);
 void							init_env(t_env **env_list, char **env);
 char							*get_env_value(t_general *g, const char *key);
 
-char    						*ft_strjoin3(const char *s1, const char *s2, const char *s3);
+char							*ft_strjoin3(const char *s1, const char *s2,
+									const char *s3);
 t_satoi							ps_atoi(char *str);
 int								ft_strcmp(const char *s1, const char *s2);
 

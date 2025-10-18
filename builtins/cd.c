@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/17 17:39:33 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 22:55:06 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,12 @@ void	move_cd(t_cmd *cmd, t_general *g)
 		i++;
 	if (i > 2)
 		ft_putstr_fd("cd: too many arguments\n", 2);
+	if (!g->pwd) {
+		
+		g->pwd = malloc(sizeof(t_pwd));
+		if (!g->pwd)
+		return;
+	}
 	g->pwd->tmp = getcwd(NULL, 0);
 	if (i == 1 || !ft_strcmp(cmd->args[1], "--") || !ft_strcmp(cmd->args[1], "~"))
 		cd_home(g);

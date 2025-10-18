@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:42:55 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/17 16:47:58 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 16:34:54 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	creat_struct(t_general *g, int ac, char **av, char **env)
 	g->pwd = malloc(sizeof(t_pwd));
 	if (!g->pwd)
 		exit(1);
+	ft_memset(g->pwd, 0, sizeof(t_pwd));
 }
 
 t_env *new_env_node(char *key, char *value)

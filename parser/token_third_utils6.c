@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 17:50:00 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/14 18:03:53 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/18 20:21:01 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,4 +62,20 @@ char	*read_all_heredoc_lines(char *node)
 			return (NULL);
 	}
 	return (all_content);
+}
+
+int	is_blank_line(const char *s)
+{
+	size_t i;
+
+	if (!s)
+		return (1);
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] != ' ' && s[i] != '\t')
+			return (0);
+		i++;
+	}
+	return (1);
 }

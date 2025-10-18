@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 14:53:49 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/17 18:53:51 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 22:49:36 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 
 void	print_env(t_cmd *cmds, t_general *g)
 {
-	char	**env_curr;
-	int		i;
+	t_env	*current;
 
-	i = 0;
 	if (cmds->args[1] && ft_strcmp(cmds->args[1], "env"))
 	{
 		ft_putstr_fd("env: ", 2);
@@ -26,12 +24,11 @@ void	print_env(t_cmd *cmds, t_general *g)
 		//return (127);
 		return ;
 	}
-	env_curr = lst_to_envp(g->envlst);
-	while (env_curr[i])
-	{
-		printf("%s\n", env_curr[i]);
-		i++;
-		//return (0);
+	current = g->envlst;
+	while (current) {
+		if (current->key && current->value) {
+			printf("%s=%s\n", current->key, current->value);	
+			current = current->next;
+		}
 	}
-	//free_all_(env_curr);
 }

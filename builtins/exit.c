@@ -14,7 +14,7 @@
 
 void	freeandexit(t_general *g, unsigned char n)
 {
-	free_all(g);
+	free_all_final(g);
 	exit(n);
 }
 

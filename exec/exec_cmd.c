@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 20:57:32 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/16 19:28:18 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 22:24:32 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	exec_cmd(t_cmd *cmd, t_general *g)
 	while (tmp_files)
 	{
 		if (redir_g(tmp_files) == 1)
-		return (1);
+			return (1);
 		compt = redir_heredoc(tmp_files, compt);
 		tmp_files = tmp_files->next;
 	}
@@ -73,6 +73,7 @@ void	make_execve_slash(t_cmd *cmd, t_general *g)
 	ft_putstr_fd("bash: ", 2);
 	ft_putstr_fd(cmd->args[0], 2);
 	ft_putstr_fd(": No such file or directory\n", 2);
+	free_all_final(g);
 	g->status = 127;
 }
 
@@ -96,6 +97,7 @@ void	make_execve(t_cmd *cmd, t_general *g)
 	ft_putstr_fd("bash: ", 2);
 	ft_putstr_fd(cmd->args[0], 2);
 	ft_putstr_fd(": command not found\n", 2);
+	free_all_final(g);
 	g->status = 127;
 }
 

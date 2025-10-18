@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_path.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:29:54 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/17 18:53:39 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/18 22:51:34 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ char	**lst_to_envp(t_env *lst)
 	
 	i = 0;
 	size = ft_envsize(lst);
-	envp = malloc(sizeof(char *) * (size + 1));
+	envp = malloc(sizeof(char *) * (size + 2));
 	if (!envp)
 		return (NULL);
 	while (lst)
@@ -71,34 +71,55 @@ char	**lst_to_envp(t_env *lst)
 
 void	get_path(t_general *g, int i)
 {
-	char	*path_one_line;
-	char	**path;
-	char	**env_curr;
+	char	**paths;
+	t_env	*current;
 
-	env_curr = lst_to_envp(g->envlst);
-	if (!env_curr)
-	{
-		g->path = NULL;
-		return ;
+	current = g->envlst;
+	g->path = NULL;
+	while (current != NULL) {
+		if (ft_strcmp(current->key, "PATH") == 0)
+			break;
+		current = current->next;
 	}
-	i = 0;
-	while (env_curr[i])
-	{
-		if (!ft_strncmp("PATH=", env_curr[i], 5))
-			path_one_line = env_curr[i];
-		i++;
-	}
-	//free_all_(env_curr);
-	if (!path_one_line)
-	{
-		g->path = NULL;
-		return ;
-	}
-	path_one_line = ft_substr(path_one_line, 5, ft_strlen(path_one_line) - 5);
-	path = ft_split(path_one_line, ':');
-	free(path_one_line);
+	if (!current)
+		return;
+	paths = ft_split(current->value, ':');
 	i = -1;
-	while (path[++i])
-		path[i] = ft_strjoin(path[i], "/");
-	g->path = path;
+	while (paths[++i])
+		paths[i] = ft_strjoin(paths[i], "/");
+	g->path = paths;
 }
+
+// void	get_path(t_general *g, int i)
+// {
+// 	char	*path_one_line;
+// 	char	**path;
+// 	char	**env_curr;
+
+// 	env_curr = lst_to_envp(g->envlst);
+// 	if (!env_curr)
+// 	{
+// 		g->path = NULL;
+// 		return ;
+// 	}
+// 	i = 0;
+// 	while (env_curr[i])
+// 	{
+// 		if (!ft_strncmp("PATH=", env_curr[i], 5))
+// 			path_one_line = env_curr[i];
+// 		i++;
+// 	}
+// 	if (!path_one_line)
+// 	{
+// 		g->path = NULL;
+// 		return ;
+// 	}
+// 	path_one_line = ft_substr(path_one_line, 5, ft_strlen(path_one_line) - 5);
+// 	path = ft_split(path_one_line, ':');
+// 	free(path_one_line);
+// 	i = -1;
+// 	while (path[++i])
+// 	path[i] = ft_strjoin(path[i], "/");
+// 	free_all_(env_curr);
+// 	g->path = path;
+// }
