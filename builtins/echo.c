@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:05:37 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/18 21:16:21 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 03:29:48 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,7 @@ int	manage_echo(t_cmd *cmd)
 		i++;
 		flag = 1;
 	}
-	// if (!cmd->args[i])
-	// 	return (0);
+
 	while (cmd->args[i])
 	{
 		printf("%s", cmd->args[i]);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free2.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 17:18:27 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/17 17:38:55 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/19 06:20:55 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,19 @@ void	free_cmd(t_cmd *cmd)
 void	free_pwd(t_pwd *pwd)
 {
 	if (pwd->prev)
+	{
 		free(pwd->prev);
+		pwd->prev = NULL;
+	}
 	if (pwd->tmp)
+	{
 		free(pwd->tmp);
+		pwd->tmp = NULL;
+	}
 	if (pwd->new)
+	{
 		free(pwd->new);
+		pwd->new = NULL;
+	}
 	free(pwd);
 }
