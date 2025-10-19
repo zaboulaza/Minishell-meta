@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 20:57:32 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/18 22:24:32 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 06:44:53 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,6 @@ int	exec_cmd(t_cmd *cmd, t_general *g)
 
 void	make_execve_slash(t_cmd *cmd, t_general *g)
 {
-	// list to char **
 	if (access(cmd->args[0], F_OK) == 0)
 	{
 		if (access(cmd->args[0], X_OK) == 0)

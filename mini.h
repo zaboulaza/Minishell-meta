@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/18 20:19:48 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 08:40:07 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ typedef struct s_general
 	char						**path;
 	int							status;
 	int							signaled;
+	int							in_child;
 	struct s_node				*node;
 	struct s_cmd				*cmd;
 	struct s_tmp				*tmp;
@@ -290,8 +291,8 @@ int								sig_event(void);
 // signals2.c
 void							ft_signal_heredoc(void);
 void							heredoc_signal_handler(int sig);
-// ##############################  test->need to remove  ##########################
-// ##############################  test->need to remove  ##########################
+// ##############################  test->need to remove  ##############
+// ##############################  test->need to remove  ##############
 // fonction de test
 // void				print_list(t_node *node);
 void							print_list_cmd(t_cmd *cmd);
@@ -343,18 +344,3 @@ void							print_env(t_cmd *cmd, t_general *g);
 void							print_export(t_env *env);
 
 #endif
-
-// garbege colector
-
-// valgrind --leak-check=full --show-leak-kinds=all --track-fds=yes --trace-children=yes
-// -q --suppressions=./ignore_leak_readline ./MINI
-
-// ################################################################################################ #
-// sl | lksadj ls < dsf > df ds | ""fdsf sdf""fds sdfafja"ajakhdf"sdkafjah | < out | > in cat > fd
-// -e | (jsdahf | dfsad)
-// ((date) && (whoami))
-
-// ls | -la mdr le test il pete un cable
-// regarde si tu leak pas dans les enfants c'est possible
-// ls || cat && ls | wc | wc -l && ls
-// ft_ft_fork

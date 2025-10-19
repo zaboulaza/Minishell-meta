@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 15:52:52 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/18 22:24:35 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 08:40:07 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,12 @@ int	exec(t_cmd *cmd, t_general *g)
 		{
 			pid = ft_fork();
 			if (pid == 0)
-				exit(exec_ast(cmd, g));
+			{
+				g->in_child = 1;
+				exec_ast(cmd, g);
+				free_all_final(g);
+				exit(g->status);
+			}
 			g->status = waitepid_and_status(pid, g);
 		}
 	}

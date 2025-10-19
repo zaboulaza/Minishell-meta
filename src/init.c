@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:42:55 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/18 16:34:54 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 06:58:35 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,10 @@ void	creat_struct(t_general *g, int ac, char **av, char **env)
 	ft_memset(g->pwd, 0, sizeof(t_pwd));
 }
 
-t_env *new_env_node(char *key, char *value)
+t_env	*new_env_node(char *key, char *value)
 {
-	t_env *node;
-	
+	t_env	*node;
+
 	node = malloc(sizeof(t_env));
 	if (!node)
 		return (NULL);
@@ -38,9 +38,9 @@ t_env *new_env_node(char *key, char *value)
 	return (node);
 }
 
-void env_add_back(t_env **lst, t_env *new)
+void	env_add_back(t_env **lst, t_env *new)
 {
-	t_env *tmp;
+	t_env	*tmp;
 
 	if (!lst || !new)
 		return ;
@@ -55,14 +55,14 @@ void env_add_back(t_env **lst, t_env *new)
 	tmp->next = new;
 }
 
-static int split_env_line(char *str, char **key, char **value)
+static int	split_env_line(char *str, char **key, char **value)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i] && str[i] != '=')
 		i++;
-	*key = strndup(str, i); //ft_strndup
+	*key = strndup(str, i);
 	if (!*key)
 		return (1);
 	if (str[i] == '=')
@@ -74,7 +74,7 @@ static int split_env_line(char *str, char **key, char **value)
 	return (0);
 }
 
-t_env *env_to_envlst(char **envp)
+t_env	*env_to_envlst(char **envp)
 {
 	t_env	*lst;
 	t_env	*node;

@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 17:18:27 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/19 06:20:55 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 06:56:14 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	free_envlst(t_env *envlst)
 {
-	t_env *tmp;
+	t_env	*tmp;
 
 	while (envlst)
 	{
@@ -51,6 +51,7 @@ void	free_node(t_node *node)
 		node = tmp;
 	}
 }
+
 void	free_cmd(t_cmd *cmd)
 {
 	t_cmd	*tmp;

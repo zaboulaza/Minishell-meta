@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:43:02 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/18 18:40:03 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 06:59:08 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,7 @@ void	free_all(t_general *g)
 	if (!g)
 		return ;
 	if (g->one_line)
-	{
-		free(g->one_line);
-		g->one_line = NULL;
-	}
+		(free(g->one_line), g->one_line = NULL);
 	if (g->node)
 	{
 		free_node(g->node);

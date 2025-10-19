@@ -6,13 +6,13 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/19 06:29:29 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 07:15:56 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-char *get_env_value(t_general *g, const char *key)
+char	*get_env_value(t_general *g, const char *key)
 {
 	t_env	*tmp;
 
@@ -33,14 +33,14 @@ void	err_cd(t_cmd *cmd, t_general *g, int flag)
 		if (!g->pwd->prev)
 			ft_putstr_fd("cd: OLDPWD not set\n", 2);
 		else
-			perror("cd"); 	
+			perror("cd");
 	}
 	else
 	{
 		ft_putstr_fd("cd: no such file or directory: ", 2);
 		ft_putstr_fd(cmd->args[1], 2);
 		ft_putstr_fd("\n", 2);
-	}	
+	}
 }
 
 void	change_cd(t_general *g, int flag)
@@ -91,8 +91,7 @@ void	cd_home(t_general *g)
 	}
 	if (g->pwd->prev)
 		free(g->pwd->prev);
-	g->pwd->prev = g->pwd->tmp;
-	g->pwd->tmp = NULL;
+	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL));
 	if (g->pwd->new)
 		free(g->pwd->new);
 	g->pwd->new = ft_strdup(g->pwd->prev);
@@ -100,8 +99,8 @@ void	cd_home(t_general *g)
 
 void	move_cd(t_cmd *cmd, t_general *g)
 {
-	int		i;
-	
+	int	i;
+
 	i = 0;
 	while (cmd->args[i])
 		i++;
@@ -118,7 +117,8 @@ void	move_cd(t_cmd *cmd, t_general *g)
 		ft_memset(g->pwd, 0, sizeof(t_pwd));
 	}
 	g->pwd->tmp = getcwd(NULL, 0);
-	if (i == 1 || !ft_strcmp(cmd->args[1], "--") || !ft_strcmp(cmd->args[1], "~"))
+	if (i == 1 || !ft_strcmp(cmd->args[1], "--") || !ft_strcmp(cmd->args[1],
+			"~"))
 		cd_home(g);
 	else if (i <= 2 && !ft_strcmp(cmd->args[1], "-"))
 	{

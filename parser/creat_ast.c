@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 15:24:54 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/14 15:56:50 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 07:00:25 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,7 @@ t_cmd	*creat_ast_exemple(t_cmd *operateur, bool mini_ast_pipe)
 	}
 	if (mini_ast_pipe == true && (next_operateur->type == AND
 			|| next_operateur->type == OR))
-	{
-		operateur->right = next_commande;
-		return (operateur);
-	}
+		return (operateur->right = next_commande, operateur);
 	if (priorite(operateur) < priorite(next_operateur))
 	{
 		operateur->right = init_ast(next_commande, true);

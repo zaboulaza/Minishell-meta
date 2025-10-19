@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/18 22:24:40 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 08:23:18 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,47 +14,38 @@
 
 volatile sig_atomic_t	g_signal_status = 0;
 
+static void	print_quit(t_general *g)
+{
+	if (g->signaled == 128 + SIGQUIT)
+		ft_putstr_fd("Quit (core dumped)\n", 2);
+	if (g->signaled == 128 + SIGINT)
+		ft_putstr_fd("\n", 2);
+}
+
 int	main(int ac, char **av, char **env)
 {
 	t_general	g;
 
-	creat_struct(&g, ac, av, env);
-	g.envlst = env_to_envlst(env);
+	(1 && (creat_struct(&g, ac, av, env), g.envlst = env_to_envlst(env)));
 	if (!g.envlst)
 		return (perror("env_to_envlst"), 1);
 	while (1)
 	{
-		g.node = NULL;
-		g.cmd = NULL;
-		g.signaled = 0;
+		(1 && (g.node = NULL, g.cmd = NULL, g.signaled = 0));
 		g_signal_status = 0;
-		ft_signal();
-		g.one_line = readline("mini ✗ ");
-		if (g_signal_status != 0)
-		{
-			g.status = g_signal_status;
-			continue ;
-		}
+		(1 && (ft_signal(), g.one_line = readline("mini ✗ ")));
+		g.status = g_signal_status;
 		if (!g.one_line)
-		{
-			printf("exit\n");
-			free_all_final(&g);
-			break ;
-		}
+			return (printf("exit\n"), free_all_final(&g), 0);
 		if (is_blank_line(g.one_line))
 		{
 			free_all(&g);
 			continue ;
 		}
 		add_history(g.one_line);
-		if (parsing_general(&g, &g.tmp) == 1)
+		if (parsing_general(&g, &g.tmp) || exec(init_ast(g.cmd, false), &g))
 			return (free_all_final(&g), 1);
-		if (exec(init_ast(g.cmd, false), &g) == 1)
-			return (free_all_final(&g), 1);
-		if (g.signaled == 128 + SIGINT)
-			write(2, "\n", 1);
-		else if (g.signaled == 128 + SIGQUIT)
-			write(2, "Quit (core dumped)\n", 19);
+		print_quit(&g);
 		free_all(&g);
 	}
 	return (0);

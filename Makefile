@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+         #
+#    By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/21 12:55:13 by nsmail            #+#    #+#              #
-#    Updated: 2025/10/17 17:18:07 by lchapot          ###   ########.fr        #
+#    Updated: 2025/10/19 08:14:57 by nsmail           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,18 +56,20 @@ SRCS = src/main.c \
 	builtins/unset.c \
 	builtins/print.c \
 
-# Dossier des objets
-OBJDIR = .obj
+# Dossier des objets et dépendances
+BUILDDIR = build
 
-# Objets correspondants dans obj/
-OBJS = $(SRCS:%.c=$(OBJDIR)/%.o)
+# Objets et fichiers de dépendances dans build/
+OBJS = $(SRCS:%.c=$(BUILDDIR)/%.o)
+DEPS = $(SRCS:%.c=$(BUILDDIR)/%.d)
 
 # Compilateur & flags
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror -g
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -MP -MMD -ggdb
 
 # Librairies
 LIBFT = libft/libft.a
+LIBFTDIR = libft/
 READLINE = -lreadline
 
 GREEN := \033[0;32m
@@ -81,14 +83,16 @@ Yellow=\033[0;33m
 # Compilation de base
 all: $(NAME)
 
+$(LIBFT):
+	@$(MAKE) -s --no-print-directory -C $(LIBFTDIR)
+
 $(NAME): $(OBJS) $(LIBFT)
-#	@$(MAKE) -s --no-print-directory -C $(LIBFTDIR)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(READLINE) -o $(NAME)
-	@echo "       ⢀⣀⡤⠴⠶⠶⠒⠲⠦⢤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀	 "
-	@echo "⠀⠀⠀⠀⢀⡠⠞⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠲⠤⣄⡀⠀⠀⠀⠀⠀"
-	@echo "⠀⠀⣀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⡿⠀⠀⠀⠀⠀"
-	@echo "⠀⢾⣅⡀⠀⠀⠀⠀⣀⠀⠀⠀⠀⠀⠀⢀⡦⠤⠄⠀⠀⢻⡀⠀⠀⠀⠀⠀"
-	@echo "⠀⠈⢹⡏⠀⠀⠐⠋⠉⠁⠀⠻⢿⠟⠁⠀⠀⢤⠀⠀⠠⠤⢷⣤⣤⢤⡄⠀"
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo ""
+	@echo "⣤⢤⡄⠀"
 	@echo "⠀⠀⣼⡤⠤⠀⠀⠘⣆⡀⠀⣀⡼⠦⣄⣀⡤⠊⠀⠀⠀⠤⣼⠟⠀⠀⢹⡂"
 	@echo "⠀⠊⣿⡠⠆⠀⠀⠀⠈⠉⠉⠙⠤⠤⠋⠀⠀⠀⠀⠀⠀⡰⠋⠀⠀⠀⡼⠁"
 	@echo "⠀⢀⡾⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠜⠁⠀⠀⠀⣸⠁⠀"
@@ -100,21 +104,24 @@ $(NAME): $(OBJS) $(LIBFT)
 	@echo "🦭            🦭             🦭   "
 	@echo "$(UBlack)$(On_Green)Executable created ✔$(RESET)"
 
-# Règle générique pour compiler .c → .o dans obj/
-$(OBJDIR)/%.o: %.c Makefile mini.h
-	@mkdir -p $(dir $@)   # crée le dossier si besoin
+# Règle générique pour compiler .c → .o dans build/
+$(BUILDDIR)/%.o: %.c Makefile mini.h
+	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo "$(BIG_GREEN)[OK] $(CYAN)Compilation $<$(RESET)"
 
+# Inclure les fichiers de dépendances
+-include $(DEPS)
+
 # Règles de nettoyage
 clean:
-#	@$(MAKE) --no-print-directory -C $(LIBFTDIR) clean
-	@rm -rf $(OBJDIR)
+	@$(MAKE) --no-print-directory -C $(LIBFTDIR) clean
+	@rm -rf $(BUILDDIR)
 	@echo "$(CYAN)Objects cleaned ✔$(RESET)"
 
 fclean: clean
 	@$(RM) $(NAME)
-#	@$(MAKE) --no-print-directory -C $(LIBFTDIR) fclean
+	@$(MAKE) --no-print-directory -C $(LIBFTDIR) fclean
 	@echo "$(CYAN)Full clean done ✔$(RESET)"
 
 re: fclean all

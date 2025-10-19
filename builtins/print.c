@@ -6,13 +6,13 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 16:54:01 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/18 22:50:15 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 06:47:27 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
- #include "../mini.h"
+#include "../mini.h"
 
-void print_export(t_env *env)
+void	print_export(t_env *env)
 {
 	while (env)
 	{
@@ -23,4 +23,3 @@ void print_export(t_env *env)
 		env = env->next;
 	}
 }
-

@@ -1,16 +1,16 @@
-// /* ************************************************************************** */
-// /*                                                                            */
-// /*                                                        :::      ::::::::   */
-// /*   export.c                                           :+:      :+:    :+:   */
-// /*                                                    +:+ +:+         +:+     */
-// /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
-// /*                                                +#+#+#+#+#+   +#+           */
-// /*   Created: 2025/10/03 13:20:04 by lchapot           #+#    #+#             */
-// /*   Updated: 2025/10/09 15:15:33 by lchapot          ###   ########.fr       */
-// /*                                                                            */
-// /* ************************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   export.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
+/*   Updated: 2025/10/19 06:48:27 by nsmail           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
- #include "../mini.h"
+#include "../mini.h"
 
 static t_env	*new_exp_node(const char *key, const char *value)
 {
@@ -19,7 +19,6 @@ static t_env	*new_exp_node(const char *key, const char *value)
 	node = malloc(sizeof(t_env));
 	if (!node)
 		return (NULL);
-	//printf("key = [%s]\n", key);
 	node->key = ft_strdup(key);
 	node->value = NULL;
 	if (value)
@@ -32,7 +31,6 @@ static t_env	*new_exp_node(const char *key, const char *value)
 	return (node);
 }
 
-/* === Cherche une variable existante === */
 static t_env	*find_env(t_env *envlst, const char *key)
 {
 	while (envlst)
@@ -62,7 +60,6 @@ static int	set_env_var(t_env **envlst, const char *key, const char *value)
 		}
 		return (0);
 	}
-
 	tmp = new_exp_node(key, value);
 	if (!tmp)
 		return (1);
@@ -76,9 +73,9 @@ static int	parse_export_arg(const char *arg, char **key, char **value)
 	char	*eq;
 
 	eq = ft_strchr(arg, '=');
-	if (eq) //si ==
+	if (eq)
 	{
-		*key = strndup(arg, eq - arg); //ft_strndup
+		*key = strndup(arg, eq - arg);
 		if (!*key)
 			return (1);
 		*value = ft_strdup(eq + 1);
@@ -98,12 +95,12 @@ static int	parse_export_arg(const char *arg, char **key, char **value)
 void	do_export(t_cmd *cmd, t_general *g)
 {
 	int		i;
- 	char	*key;
- 	char	*value;
+	char	*key;
+	char	*value;
 
 	if (!cmd || !cmd->args || !g)
 		return ;
-	if (!cmd->args[1])//export != env
+	if (!cmd->args[1])
 		print_export(g->envlst);
 	i = 1;
 	while (cmd->args[i])

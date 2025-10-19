@@ -1,16 +1,16 @@
-// /* ************************************************************************** */
-// /*                                                                            */
-// /*                                                        :::      ::::::::   */
-// /*   exit.c                                             :+:      :+:    :+:   */
-// /*                                                    +:+ +:+         +:+     */
-// /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
-// /*                                                +#+#+#+#+#+   +#+           */
-// /*   Created: 2025/10/02 15:13:08 by lchapot           #+#    #+#             */
-// /*   Updated: 2025/10/09 15:15:30 by lchapot          ###   ########.fr       */
-// /*                                                                            */
-// /* ************************************************************************** */
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   exit.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/19 06:49:51 by nsmail            #+#    #+#             */
+/*   Updated: 2025/10/19 06:50:52 by nsmail           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
- #include "../mini.h"
+#include "../mini.h"
 
 void	freeandexit(t_general *g, unsigned char n)
 {
@@ -22,12 +22,13 @@ void	manage_exit(t_cmd *cmd, t_general *g)
 {
 	t_satoi	res;
 
-	if (!cmd->args[1]) //ptt a check avant split
+	if (!cmd->args[1])
 		freeandexit(g, 0);
 	res = ps_atoi(cmd->args[1]);
 	if (ft_isalpha(cmd->args[1][0]) || res.err_code == -1)
 	{
-		printf("exit\nbash: exit: %s: numeric argument required\n", cmd->args[1]);
+		printf("exit\nbash: exit: %s: numeric argument required\n",
+			cmd->args[1]);
 		freeandexit(g, 2);
 	}
 	if (res.err_code != -1)

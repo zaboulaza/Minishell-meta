@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 21:33:51 by nsmail            #+#    #+#             */
-/*   Updated: 2025/07/07 17:34:48 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 07:38:46 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 char	*ft_strjoin(char *s1, char const *s2)
 {
 	size_t	tailleg;
-	int		i;
+	size_t	i;
 	size_t	j;
 	char	*s3;
 

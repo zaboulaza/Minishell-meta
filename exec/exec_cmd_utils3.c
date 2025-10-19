@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 16:49:22 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/14 16:52:11 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 06:46:33 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,16 @@ char	*remove_outer_quotes(char *str)
 	}
 	result[j] = '\0';
 	return (result);
+}
+
+int	ft_fork(void)
+{
+	int	pid;
+
+	pid = fork();
+	if (pid == 0)
+	{
+		set_signal_child();
+	}
+	return (pid);
 }

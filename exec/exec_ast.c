@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/18 22:02:15 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/19 10:46:46 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@ void	exec_and(t_cmd *cmd, t_general *g)
 	if (pid1 == 0)
 	{
 		exec_ast(cmd->left, g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid1, g);
@@ -52,6 +53,7 @@ void	exec_and(t_cmd *cmd, t_general *g)
 	if (pid2 == 0)
 	{
 		exec_ast(cmd->right, g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid2, g);
@@ -66,7 +68,7 @@ void	exec_or(t_cmd *cmd, t_general *g)
 	if (pid1 == 0)
 	{
 		exec_ast(cmd->left, g);
-		// free_all_final(g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid1, g);
@@ -79,7 +81,7 @@ void	exec_or(t_cmd *cmd, t_general *g)
 	if (pid2 == 0)
 	{
 		exec_ast(cmd->right, g);
-		// free_all_final(g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid2, g);
@@ -91,14 +93,15 @@ void	exec_pipe(t_cmd *cmd, t_general *g)
 	pid_t	pid1;
 	pid_t	pid2;
 
-	pipe(pipefd);
+	if (pipe(pipefd))
+		(free_all_final(g), exit(1));
 	pid1 = ft_fork();
 	if (pid1 == 0)
 	{
 		close(pipefd[0]);
 		(dup2(pipefd[1], 1), close(pipefd[1]));
 		exec_ast(cmd->left, g);
-		// free_all_final(g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	pid2 = ft_fork();
@@ -106,8 +109,7 @@ void	exec_pipe(t_cmd *cmd, t_general *g)
 	{
 		close(pipefd[1]);
 		(dup2(pipefd[0], 0), close(pipefd[0]));
-		exec_ast(cmd->right, g);
-		// free_all_final(g);
+		(exec_ast(cmd->right, g), free_all_final(g));
 		exit(g->status);
 	}
 	(close(pipefd[0]), close(pipefd[1]), waitepid_and_status(pid1, g));
@@ -116,11 +118,11 @@ void	exec_pipe(t_cmd *cmd, t_general *g)
 
 void	exec_subshell(t_cmd *cmd, t_general *g)
 {
-	pid_t pid;
+	pid_t	pid;
 
 	pid = ft_fork();
 	if (pid == 0)
-	{	
+	{
 		g->one_line = ft_strdup(cmd->args[0]);
 		free_all_final(g);
 		g->node = NULL;
@@ -134,19 +136,8 @@ void	exec_subshell(t_cmd *cmd, t_general *g)
 		free(g->one_line);
 		g->one_line = NULL;
 		exec_ast(init_ast(g->cmd, false), g);
+		free_all_final(g);
 		exit(g->status);
 	}
 	g->status = waitepid_and_status(pid, g);
-	// free_all(g);
-}
-
-int ft_fork()
-{
-	int pid = fork();
-
-	if (pid == 0)
-	{
-		set_signal_child();
-	}
-	return (pid);
 }
