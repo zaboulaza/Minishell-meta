@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 17:57:50 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 18:13:25 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -307,11 +307,11 @@ void	exec_built_in(t_cmd *cmd, t_general *g);
 void	err_cd(t_cmd *cmd, t_general *g, int flag);
 void	change_cd(t_general *g, int flag);
 void	cd_home(t_general *g);
-void	move_cd(t_cmd *cmd, t_general *g);
+void	move_cd(t_cmd *cmd, t_general *g, int i);
 void	cd_change_dir(t_cmd *cmd, t_general *g, int i);
 
 int		verif_flags_n(char *arg);
-int		manage_echo(t_cmd *cmd);
+void	manage_echo(t_cmd *cmd, t_general *g, int i, int flag);
 
 char	*get_env_value(t_general *g, const char *key);
 void	print_env(t_cmd *cmds, t_general *g);
@@ -326,9 +326,9 @@ t_env	*new_exp_node(const char *key, const char *value);
 void	do_export(t_cmd *cmd, t_general *g);
 
 char	has_option(char *line);
-int		print_pwd(t_cmd *cmd);
+int		print_pwd(t_cmd *cmd, t_general *g);
 
-int		unset_one(t_env **envlst, const char *key);
+int		unset_one(t_env **envlst, const char *key, t_general *g);
 void	do_unset(t_cmd *cmd, t_general *g);
 
 int		ft_strcmp(const char *s1, const char *s2);

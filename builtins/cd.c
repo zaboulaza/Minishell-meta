@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 16:11:06 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 18:14:10 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,16 @@ void	err_cd(t_cmd *cmd, t_general *g, int flag)
 	if (flag == 1)
 	{
 		if (!g->pwd->prev)
-			ft_putstr_fd("cd: OLDPWD not set\n", 2);
+		{
+			 g->status = 1;
+			 ft_putstr_fd("cd: OLDPWD not set\n", 2);
+		}
 		else
 			perror("cd");
 	}
 	else
 	{
+		g->status = 1;
 		ft_putstr_fd("cd: no such file or directory: ", 2);
 		ft_putstr_fd(cmd->args[1], 2);
 		ft_putstr_fd("\n", 2);
@@ -41,6 +45,7 @@ void	change_cd(t_general *g, int flag)
 		if (g->pwd->new)
 			free(g->pwd->new);
 		g->pwd->new = ft_strdup(g->pwd->prev);
+		g->status = 0;
 	}
 	if (flag == 2)
 	{
@@ -51,6 +56,7 @@ void	change_cd(t_general *g, int flag)
 		if (g->pwd->new)
 			free(g->pwd->new);
 		g->pwd->new = getcwd(NULL, 0);
+		g->status = 0;
 	}
 }
 
@@ -65,6 +71,7 @@ void	cd_home(t_general *g)
 		if (g->pwd->tmp)
 			free(g->pwd->tmp);
 		g->pwd->tmp = NULL;
+		g->status = 1;
 		return ;
 	}
 	if (chdir(home) != 0)
@@ -73,43 +80,16 @@ void	cd_home(t_general *g)
 		if (g->pwd->tmp)
 			free(g->pwd->tmp);
 		g->pwd->tmp = NULL;
+		g->status = 1;
 		return ;
 	}
+	g->status = 0;
 	if (g->pwd->prev)
 		free(g->pwd->prev);
 	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL));
 	if (g->pwd->new)
 		free(g->pwd->new);
 	g->pwd->new = ft_strdup(g->pwd->prev);
-}
-
-void	move_cd(t_cmd *cmd, t_general *g)
-{
-	int	i;
-
-	i = 0;
-	while (cmd->args[i])
-		i++;
-	if (i > 2)
-	{
-		ft_putstr_fd("cd: too many arguments\n", 2);
-		return ;
-	}
-	if (!g->pwd)
-	{
-		g->pwd = malloc(sizeof(t_pwd));
-		if (!g->pwd)
-			return ;
-		ft_memset(g->pwd, 0, sizeof(t_pwd));
-	}
-	g->pwd->tmp = getcwd(NULL, 0);
-	if (i == 1 || !ft_strcmp(cmd->args[1], "--") || !ft_strcmp(cmd->args[1],
-			"~"))
-		cd_home(g);
-	else if (i <= 2 && !ft_strcmp(cmd->args[1], "-"))
-		cd_change_dir(cmd, g, 1);
-	else if (i <= 2)
-		cd_change_dir(cmd, g, 2);
 }
 
 void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
@@ -138,4 +118,31 @@ void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
 			g->pwd->tmp = NULL;
 		}
 	}
+}
+
+void	move_cd(t_cmd *cmd, t_general *g, int i)
+{
+	while (cmd->args[i])
+		i++;
+	if (i > 2)
+	{
+		ft_putstr_fd("cd: too many arguments\n", 2);
+		g->status = 1;
+		return ;
+	}
+	if (!g->pwd)
+	{
+		g->pwd = malloc(sizeof(t_pwd));
+		if (!g->pwd)
+			return ;
+		ft_memset(g->pwd, 0, sizeof(t_pwd));
+	}
+	g->pwd->tmp = getcwd(NULL, 0);
+	if (i == 1 || !ft_strcmp(cmd->args[1], "--") || !ft_strcmp(cmd->args[1],
+			"~"))
+		cd_home(g);
+	else if (i <= 2 && !ft_strcmp(cmd->args[1], "-"))
+		cd_change_dir(cmd, g, 1); //casse
+	else if (i <= 2)
+		cd_change_dir(cmd, g, 2);
 }

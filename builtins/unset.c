@@ -6,19 +6,19 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:47:10 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 14:37:09 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 18:13:40 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-void	unset_one(t_env **envlst, const char *key)
+int	unset_one(t_env **envlst, const char *key, t_general *g)
 {
 	t_env	*cur;
 	t_env	*prev;
 
 	if (!envlst || !*envlst || !key)
-		return ;
+		return (-1);
 	cur = *envlst;
 	prev = NULL;
 	while (cur)
@@ -29,16 +29,15 @@ void	unset_one(t_env **envlst, const char *key)
 				prev->next = cur->next;
 			else
 				*envlst = cur->next;
-			free(cur->key);
-			free(cur->value);
-			free(cur);
-			return ;
+			g->status = 0;
+			return (free(cur->key), free(cur->value), free(cur), 0);
 		}
 		prev = cur;
 		cur = cur->next;
 	}
 	ft_putstr_fd((char *)key, 2);
 	ft_putstr_fd(": not a valid identifier\n", 2);
+	return (g->status = 1, 1);
 }
 
 void	do_unset(t_cmd *cmd, t_general *g)
@@ -50,7 +49,7 @@ void	do_unset(t_cmd *cmd, t_general *g)
 	i = 1;
 	while (cmd->args[i])
 	{
-		unset_one(&g->envlst, cmd->args[i]);
+		unset_one(&g->envlst, cmd->args[i], g);
 		i++;
 	}
 }

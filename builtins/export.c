@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 14:36:45 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 18:03:02 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ int	parse_export_arg(const char *arg, char **key, char **value)
 	return (0);
 }
 
-void	do_export(t_cmd *cmd, t_general *g)
+void	do_export(t_cmd *cmd, t_general *g) //check valid identifer g->status = 1;
 {
 	int		i;
 	char	*key;
@@ -115,4 +115,5 @@ void	do_export(t_cmd *cmd, t_general *g)
 		}
 		i++;
 	}
+	g->status = 0;
 }

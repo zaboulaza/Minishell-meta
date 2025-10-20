@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 18:09:45 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 14:33:47 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 18:12:09 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,15 @@
 void	exec_built_in(t_cmd *cmd, t_general *g)
 {
 	if (!ft_strcmp(cmd->args[0], "pwd"))
-		print_pwd(cmd);
+		print_pwd(cmd, g);
 	if (!ft_strcmp(cmd->args[0], "env"))
 		print_env(cmd, g);
 	if (!ft_strcmp(cmd->args[0], "exit"))
 		manage_exit(cmd, g);
 	if (!ft_strcmp(cmd->args[0], "echo"))
-		manage_echo(cmd);
+		manage_echo(cmd, g, 1, 0);
 	if (!ft_strcmp(cmd->args[0], "cd"))
-		move_cd(cmd, g);
+		move_cd(cmd, g, 0);
 	if (!ft_strcmp(cmd->args[0], "export"))
 		do_export(cmd, g);
 	if (!ft_strcmp(cmd->args[0], "unset"))

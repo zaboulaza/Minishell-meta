@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 14:53:49 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 14:28:41 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 18:03:37 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	print_env(t_cmd *cmds, t_general *g)
 		ft_putstr_fd("env: ", 2);
 		ft_putstr_fd(cmds->args[1], 2);
 		ft_putstr_fd(": no such file or directory\n", 2);
+		g->status = 127;
 		return ;
 	}
 	current = g->envlst;
@@ -46,4 +47,5 @@ void	print_env(t_cmd *cmds, t_general *g)
 			current = current->next;
 		}
 	}
+	g->status = 0;
 }
