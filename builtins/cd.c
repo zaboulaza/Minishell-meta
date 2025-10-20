@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 18:19:09 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 20:33:14 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "../mini.h"
 
@@ -40,7 +41,7 @@ void	change_cd(t_general *g, int flag)
 		printf("%s\n", g->pwd->prev);
 		if (g->pwd->prev)
 			free(g->pwd->prev);
-		g->pwd->prev = g->pwd->tmp; //marche plus
+		g->pwd->prev = g->pwd->tmp;
 		g->pwd->tmp = NULL;
 		if (g->pwd->new)
 			free(g->pwd->new);
@@ -51,7 +52,7 @@ void	change_cd(t_general *g, int flag)
 	{
 		if (g->pwd->prev)
 			free(g->pwd->prev);
-		g->pwd->prev = g->pwd->tmp; //marche plus
+		g->pwd->prev = g->pwd->tmp;
 		g->pwd->tmp = NULL;
 		if (g->pwd->new)
 			free(g->pwd->new);
@@ -96,7 +97,7 @@ void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
 {
 	if (i == 2)
 	{
-		if (!chdir(cmd->args[1])) //ko
+		if (!chdir(cmd->args[1]))
 			change_cd(g, i);
 		else
 		{
@@ -108,7 +109,7 @@ void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
 	}
 	if (i == 1)
 	{
-		if (!chdir(g->pwd->prev)) //ko
+		if (!chdir(g->pwd->prev))
 			change_cd(g, i);
 		else
 		{

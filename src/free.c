@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:43:02 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/19 06:59:08 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 19:41:34 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,10 @@ void	free_all(t_general *g)
 		free_pwd(g->pwd);
 		g->pwd = NULL;
 	}
+	if (g->ft_in != -1)
+		close(g->ft_in);
+	if (g->ft_out != -1)
+		close(g->ft_out);
 }
 
 void	free_all_final(t_general *g)

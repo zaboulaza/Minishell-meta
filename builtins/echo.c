@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   echo.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 17:05:37 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 18:10:52 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 18:38:09 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	manage_echo(t_cmd *cmd, t_general *g, int i, int flag)
 		printf("\n");
 		return ;
 	}
-	while (cmd->args[i] && verif_flags_n(cmd->args[i])) //a retest tous les cas
+	while (cmd->args[i] && verif_flags_n(cmd->args[i]))
 	{
 		i++;
 		flag = 1;

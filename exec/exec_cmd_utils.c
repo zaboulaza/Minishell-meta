@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 13:09:04 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 16:13:13 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 20:26:42 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,9 @@ int	compt_heredoc(t_cmd *cmd)
 	return (compt);
 }
 
-int	redir_g(t_files *tmp_files)
+int	redir_g(t_files *tmp_files, t_general *g)
 {
+	(void)g;
 	if (tmp_files->mode == REDIR_IN)
 	{
 		if (redir_in(tmp_files) == 1)

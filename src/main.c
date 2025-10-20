@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 08:23:18 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 20:24:03 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ int	main(int ac, char **av, char **env)
 		return (perror("env_to_envlst"), 1);
 	while (1)
 	{
+		g.ft_out = dup(STDOUT_FILENO);
+		g.ft_in = dup(STDIN_FILENO);
 		(1 && (g.node = NULL, g.cmd = NULL, g.signaled = 0));
 		g_signal_status = 0;
 		(1 && (ft_signal(), g.one_line = readline("mini ✗ ")));
