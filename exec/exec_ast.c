@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 16:10:37 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 16:14:02 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	exec_or(t_cmd *cmd, t_general *g)
 	pid_t	pid2;
 
 	if (is_built_in(cmd->left))
-		exec_cmd(cmd->lesft, g);
+		exec_cmd(cmd->left, g);
 	else
 	{
 		pid1 = ft_fork();
