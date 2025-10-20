@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 06:48:27 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 14:36:45 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-static t_env	*new_exp_node(const char *key, const char *value)
+t_env	*new_exp_node(const char *key, const char *value)
 {
 	t_env	*node;
 
@@ -31,7 +31,7 @@ static t_env	*new_exp_node(const char *key, const char *value)
 	return (node);
 }
 
-static t_env	*find_env(t_env *envlst, const char *key)
+t_env	*find_env(t_env *envlst, const char *key)
 {
 	while (envlst)
 	{
@@ -42,7 +42,7 @@ static t_env	*find_env(t_env *envlst, const char *key)
 	return (NULL);
 }
 
-static int	set_env_var(t_env **envlst, const char *key, const char *value)
+int	set_env_var(t_env **envlst, const char *key, const char *value)
 {
 	t_env	*found;
 	t_env	*tmp;
@@ -68,7 +68,7 @@ static int	set_env_var(t_env **envlst, const char *key, const char *value)
 	return (0);
 }
 
-static int	parse_export_arg(const char *arg, char **key, char **value)
+int	parse_export_arg(const char *arg, char **key, char **value)
 {
 	char	*eq;
 

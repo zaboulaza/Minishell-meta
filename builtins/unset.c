@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   unset.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:47:10 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 06:47:15 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 14:37:09 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-static void	unset_one(t_env **envlst, const char *key)
+void	unset_one(t_env **envlst, const char *key)
 {
 	t_env	*cur;
 	t_env	*prev;

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+         #
+#    By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/04 17:47:58 by nsmail            #+#    #+#              #
-#    Updated: 2025/10/19 07:48:05 by nsmail           ###   ########.fr        #
+#    Updated: 2025/10/20 15:19:02 by lchapot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,12 +49,12 @@ bonus: $(OBJ) $(OBJBONUS)
 
 clean:
 	@echo "Suppression des fichiers objets..."
-	$(RM) $(OBJ) $(OBJBONUS)
+	@$(RM) $(OBJ) $(OBJBONUS)
 	@echo "Nettoyage terminé."
 
 fclean: clean
 	@echo "Suppression de la librairie $(NAME) et de l'exécutable $(EXEC)..."
-	$(RM) $(NAME) $(EXEC)
+	@$(RM) $(NAME) $(EXEC)
 	@echo "Tout est propre."
 
 re: fclean all
