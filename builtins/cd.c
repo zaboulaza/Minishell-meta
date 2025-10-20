@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 14:34:34 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 16:11:06 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ void	cd_home(t_general *g)
 	}
 	if (g->pwd->prev)
 		free(g->pwd->prev);
-	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL)); //???
+	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL));
 	if (g->pwd->new)
 		free(g->pwd->new);
 	g->pwd->new = ft_strdup(g->pwd->prev);
@@ -115,7 +115,7 @@ void	move_cd(t_cmd *cmd, t_general *g)
 void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
 {
 	if (i == 2)
-	{	
+	{
 		if (!chdir(cmd->args[1]))
 			change_cd(g, i);
 		else
@@ -136,7 +136,6 @@ void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
 			if (g->pwd->tmp)
 				free(g->pwd->tmp);
 			g->pwd->tmp = NULL;
-		}		
+		}
 	}
-
 }

@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 20:57:32 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 06:44:53 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 16:03:52 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int	exec_cmd(t_cmd *cmd, t_general *g)
 	compt = compt_heredoc(cmd);
 	while (tmp_files)
 	{
-		if (redir_g(tmp_files) == 1)
+		if (redir_g(tmp_files, cmd) == 1)
 			return (1);
 		compt = redir_heredoc(tmp_files, compt);
 		tmp_files = tmp_files->next;

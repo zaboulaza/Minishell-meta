@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 10:46:46 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/20 16:10:37 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,25 +36,26 @@ void	exec_and(t_cmd *cmd, t_general *g)
 	pid_t	pid1;
 	pid_t	pid2;
 
-	pid1 = ft_fork();
-	if (pid1 == 0)
+	if (is_built_in(cmd->left))
+		exec_cmd(cmd->left, g);
+	else
 	{
-		exec_ast(cmd->left, g);
-		free_all_final(g);
-		exit(g->status);
+		pid1 = ft_fork();
+		if (pid1 == 0)
+		{
+			exec_ast(cmd->left, g);
+			free_all_final(g);
+			exit(g->status);
+		}
+		g->status = waitepid_and_status(pid1, g);
 	}
-	g->status = waitepid_and_status(pid1, g);
 	if (g->status != 0)
-	{
-		free_all_final(g);
-		exit(g->status);
-	}
+		(free_all_final(g), exit(g->status));
 	pid2 = ft_fork();
 	if (pid2 == 0)
 	{
 		exec_ast(cmd->right, g);
-		free_all_final(g);
-		exit(g->status);
+		(free_all_final(g), exit(g->status));
 	}
 	g->status = waitepid_and_status(pid2, g);
 }
@@ -64,25 +65,26 @@ void	exec_or(t_cmd *cmd, t_general *g)
 	pid_t	pid1;
 	pid_t	pid2;
 
-	pid1 = ft_fork();
-	if (pid1 == 0)
+	if (is_built_in(cmd->left))
+		exec_cmd(cmd->lesft, g);
+	else
 	{
-		exec_ast(cmd->left, g);
-		free_all_final(g);
-		exit(g->status);
+		pid1 = ft_fork();
+		if (pid1 == 0)
+		{
+			exec_ast(cmd->left, g);
+			free_all_final(g);
+			exit(g->status);
+		}
+		g->status = waitepid_and_status(pid1, g);
 	}
-	g->status = waitepid_and_status(pid1, g);
 	if (g->status == 0)
-	{
-		free_all_final(g);
-		exit(g->status);
-	}
+		(free_all_final(g), exit(g->status));
 	pid2 = ft_fork();
 	if (pid2 == 0)
 	{
 		exec_ast(cmd->right, g);
-		free_all_final(g);
-		exit(g->status);
+		(free_all_final(g), exit(g->status));
 	}
 	g->status = waitepid_and_status(pid2, g);
 }
