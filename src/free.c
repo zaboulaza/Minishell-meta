@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:43:02 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 19:41:34 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/21 13:48:12 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,11 +33,6 @@ void	free_all(t_general *g)
 		free_all_(g->path);
 		g->path = NULL;
 	}
-	if (g->pwd)
-	{
-		free_pwd(g->pwd);
-		g->pwd = NULL;
-	}
 	if (g->ft_in != -1)
 		close(g->ft_in);
 	if (g->ft_out != -1)
@@ -47,6 +42,11 @@ void	free_all(t_general *g)
 void	free_all_final(t_general *g)
 {
 	free_all(g);
+	if (g->pwd)
+	{
+		free_pwd(g->pwd);
+		g->pwd = NULL;
+	}
 	if (g->envlst)
 	{
 		free_envlst(g->envlst);
