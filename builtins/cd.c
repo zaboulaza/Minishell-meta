@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/21 13:45:50 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/21 14:55:46 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ void	cd_change_dir(t_cmd *cmd, t_general *g, int i)
 	}
 	if (i == 1)
 	{
-		if (!chdir(g->pwd->prev))
+		if (g->pwd->prev && !chdir(g->pwd->prev))
 			change_cd(g, i);
 		else
 		{
@@ -144,7 +144,7 @@ void	move_cd(t_cmd *cmd, t_general *g, int i)
 			"~"))
 		cd_home(g);
 	else if (i <= 2 && !ft_strcmp(cmd->args[1], "-"))
-		cd_change_dir(cmd, g, 1); //casse
+		cd_change_dir(cmd, g, 1);
 	else if (i <= 2)
 		cd_change_dir(cmd, g, 2);
 }

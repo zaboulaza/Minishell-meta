@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 21:54:11 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 07:04:54 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/21 15:58:48 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-char	**expand(char **arg, t_general *g)
+char **expand(char **arg, t_general *g)
 {
-	int		i;
-	int		j;
-	char	*old_arg;
+	int i;
+	int j;
+	char *old_arg;
 
 	j = 0;
 	i = 0;
@@ -33,7 +33,7 @@ char	**expand(char **arg, t_general *g)
 	return (arg);
 }
 
-int	check_if_need_to_expand(char *arg, int j)
+int check_if_need_to_expand(char *arg, int j)
 {
 	j = 0;
 	while (arg[j])
@@ -61,11 +61,11 @@ int	check_if_need_to_expand(char *arg, int j)
 	return (1);
 }
 
-char	*find_in_path(char *arg, t_general *g, int j, int len)
+char *find_in_path(char *arg, t_general *g, int j, int len)
 {
-	char	*tmp;
-	char	*one_line;
-	char	**env_curr;
+	char *tmp;
+	char *one_line;
+	char **env_curr;
 
 	one_line = NULL;
 	j = 1;
@@ -84,17 +84,17 @@ char	*find_in_path(char *arg, t_general *g, int j, int len)
 		if (ft_strncmp(tmp, env_curr[j], len) == 0)
 			one_line = env_curr[j];
 	if (!one_line)
-		return (free(tmp), ft_strdup(""));
+		return (free(tmp), free_all_(env_curr), ft_strdup(""));
 	one_line = ft_substr(one_line, len, ft_strlen(one_line) - len);
 	free_all_(env_curr);
 	return (free(tmp), one_line);
 }
 
-char	*ft_strjoin_one_char(char *s1, char s2)
+char *ft_strjoin_one_char(char *s1, char s2)
 {
-	size_t	tailleg;
-	int		i;
-	char	*s3;
+	size_t tailleg;
+	int i;
+	char *s3;
 
 	if (!s1)
 		return (NULL);
@@ -111,10 +111,10 @@ char	*ft_strjoin_one_char(char *s1, char s2)
 	return (s3);
 }
 
-char	*expand_line(char *line, t_general *g)
+char *expand_line(char *line, t_general *g)
 {
-	char	*res;
-	int		i;
+	char *res;
+	int i;
 
 	res = ft_strdup("");
 	i = 0;
