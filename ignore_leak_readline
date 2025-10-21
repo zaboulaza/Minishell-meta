@@ -33,5 +33,11 @@
     ...
     obj:/usr/bin/*
 }
+{
+    inherited_fds
+    Memcheck:Leak
+    ...
+    fun:dup
+}
 
 # valgrind -q --leak-check=full --show-leak-kinds=all --track-fds=yes --track-origins=yes --trace-children=yes --suppressions=./ignore_leak_readline ./minishell

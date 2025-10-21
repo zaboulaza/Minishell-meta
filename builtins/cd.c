@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/21 14:55:46 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/21 17:44:13 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "../mini.h"
 
@@ -19,8 +18,8 @@ void	err_cd(t_cmd *cmd, t_general *g, int flag)
 	{
 		if (!g->pwd->prev)
 		{
-			 g->status = 1;
-			 ft_putstr_fd("cd: OLDPWD not set\n", 2);
+			g->status = 1;
+			ft_putstr_fd("cd: OLDPWD not set\n", 2);
 		}
 		else
 			perror("cd");
@@ -59,7 +58,6 @@ void	change_cd(t_general *g, int flag)
 		g->pwd->new = getcwd(NULL, 0);
 		g->status = 0;
 	}
-
 }
 
 void	cd_home(t_general *g)
@@ -72,8 +70,7 @@ void	cd_home(t_general *g)
 		ft_putstr_fd("cd: HOME not set\n", 2);
 		if (g->pwd->tmp)
 			free(g->pwd->tmp);
-		g->pwd->tmp = NULL;
-		g->status = 1;
+		(1 && (g->pwd->tmp = NULL, g->status = 1));
 		return ;
 	}
 	if (chdir(home) != 0)
@@ -81,14 +78,12 @@ void	cd_home(t_general *g)
 		perror("cd");
 		if (g->pwd->tmp)
 			free(g->pwd->tmp);
-		g->pwd->tmp = NULL;
-		g->status = 1;
+		(1 && (g->pwd->tmp = NULL, g->status = 1));
 		return ;
 	}
-	g->status = 0;
 	if (g->pwd->prev)
 		free(g->pwd->prev);
-	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL));
+	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL, g->status = 0));
 	if (g->pwd->new)
 		free(g->pwd->new);
 	g->pwd->new = ft_strdup(g->pwd->prev);

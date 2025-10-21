@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 20:57:32 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 16:12:48 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/21 17:35:50 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-void join_cmd_to_paths(t_general *g, char *cmd_name)
+void	join_cmd_to_paths(t_general *g, char *cmd_name)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (!g->path)
-		return;
+		return ;
 	while (g->path[i])
 	{
 		g->path[i] = ft_strjoin(g->path[i], cmd_name);
@@ -26,10 +26,10 @@ void join_cmd_to_paths(t_general *g, char *cmd_name)
 	}
 }
 
-int exec_cmd(t_cmd *cmd, t_general *g)
+int	exec_cmd(t_cmd *cmd, t_general *g)
 {
-	int compt;
-	t_files *tmp_files;
+	int		compt;
+	t_files	*tmp_files;
 
 	tmp_files = cmd->files;
 	compt = compt_heredoc(cmd);
@@ -52,7 +52,7 @@ int exec_cmd(t_cmd *cmd, t_general *g)
 	return (0);
 }
 
-void make_execve_slash(t_cmd *cmd, t_general *g)
+void	make_execve_slash(t_cmd *cmd, t_general *g)
 {
 	if (access(cmd->args[0], F_OK) == 0)
 	{
@@ -66,7 +66,7 @@ void make_execve_slash(t_cmd *cmd, t_general *g)
 			ft_putstr_fd(cmd->args[0], 2);
 			ft_putstr_fd(": Permission denied\n", 2);
 			g->status = 126;
-			return;
+			return ;
 		}
 	}
 	ft_putstr_fd("bash: ", 2);
@@ -76,9 +76,9 @@ void make_execve_slash(t_cmd *cmd, t_general *g)
 	g->status = 127;
 }
 
-void make_execve(t_cmd *cmd, t_general *g)
+void	make_execve(t_cmd *cmd, t_general *g)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (g->path)
@@ -100,9 +100,9 @@ void make_execve(t_cmd *cmd, t_general *g)
 	g->status = 127;
 }
 
-int waitepid_and_status(pid_t pipes, t_general *g)
+int	waitepid_and_status(pid_t pipes, t_general *g)
 {
-	int status;
+	int	status;
 
 	(void)g;
 	waitpid(pipes, &status, 0);

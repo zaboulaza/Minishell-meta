@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   exec_general.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 15:52:52 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 16:15:45 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/21 17:35:43 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int exec(t_cmd *cmd, t_general *g)
+int	exec(t_cmd *cmd, t_general *g)
 {
-	int pid;
+	int	pid;
 
 	if (cmd == NULL)
 		return (1);
@@ -22,10 +22,7 @@ int exec(t_cmd *cmd, t_general *g)
 	if (cmd->type == CMD || cmd->type == SUBSHELL)
 	{
 		if (is_built_in(cmd) == 1)
-		{
-			printf("g->status 3 = %d\n", g->status);
 			exec_cmd(cmd, g);
-		}
 		else
 		{
 			pid = ft_fork();
@@ -44,7 +41,7 @@ int exec(t_cmd *cmd, t_general *g)
 	return (0);
 }
 
-int is_built_in(t_cmd *cmd)
+int	is_built_in(t_cmd *cmd)
 {
 	if (cmd->args == NULL || cmd->args[0] == NULL)
 		return (0);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 15:07:32 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/21 17:36:39 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	set_env_var(t_env **envlst, const char *key, const char *value)
 	t_env	*found;
 	t_env	*tmp;
 
-	found = find_env(*envlst, key); //mhh
+	found = find_env(*envlst, key);
 	if (found)
 	{
 		free(found->value);
@@ -75,7 +75,7 @@ int	parse_export_arg(const char *arg, char **key, char **value)
 	eq = ft_strchr(arg, '=');
 	if (eq)
 	{
-		*key = strndup(arg, eq - arg); //ft
+		*key = strndup(arg, eq - arg);
 		if (!*key)
 			return (1);
 		*value = ft_strdup(eq + 1);

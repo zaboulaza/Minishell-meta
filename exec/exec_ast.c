@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_ast.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 15:49:29 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/20 16:14:02 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,13 +50,13 @@ void	exec_and(t_cmd *cmd, t_general *g)
 		g->status = waitepid_and_status(pid1, g);
 	}
 	if (g->status != 0)
-	{
-		free_all(g);
-		return ;
-	}
+		(free_all_final(g), exit(g->status));
 	pid2 = ft_fork();
 	if (pid2 == 0)
-		(exec_ast(cmd->right, g), free_all_final(g), exit(g->status));
+	{
+		exec_ast(cmd->right, g);
+		(free_all_final(g), exit(g->status));
+	}
 	g->status = waitepid_and_status(pid2, g);
 }
 
@@ -79,13 +79,13 @@ void	exec_or(t_cmd *cmd, t_general *g)
 		g->status = waitepid_and_status(pid1, g);
 	}
 	if (g->status == 0)
-	{
-		free_all(g);
-		return ;
-	}
+		(free_all_final(g), exit(g->status));
 	pid2 = ft_fork();
 	if (pid2 == 0)
-		(exec_ast(cmd->right, g), free_all_final(g), exit(g->status));
+	{
+		exec_ast(cmd->right, g);
+		(free_all_final(g), exit(g->status));
+	}
 	g->status = waitepid_and_status(pid2, g);
 }
 
