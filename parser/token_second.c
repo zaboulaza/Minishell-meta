@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_second.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 17:38:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/09/24 15:40:54 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 17:00:23 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,13 @@ int	token_second(t_node **node)
 		if (tmp->type >= REDIR_IN && tmp->type <= HEREDOC)
 		{
 			if (team_redir(tmp) == 1)
-				return ((printf("type after redir not good\n")), 1);
+				return (ft_putstr_fd
+					("syntax error near unexpected token newline\n", 2), 1);
 		}
 		else if (tmp->type >= PIPE && tmp->type <= AND)
 		{
 			if (team_and_or(tmp) == 0)
-				return ((printf("type after and / or not good\n")), 1);
+				return ((ft_putstr_fd("type after && || | not good\n", 2)), 1);
 		}
 		else if (token_second_norme(tmp) == 1)
 			return (1);

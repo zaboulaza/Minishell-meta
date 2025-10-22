@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_first.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:04:26 by nsmail            #+#    #+#             */
-/*   Updated: 2025/09/30 21:34:14 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 17:38:49 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,17 @@ int	token_first(t_general *g)
 	i = 0;
 	if (quote(g) == 1)
 	{
-		printf("quote not good\n");
+		ft_putstr_fd("quote not good\n", 2);
 		return (1);
 	}
 	else if (bracket(g, i) == 1)
 	{
-		printf("parents not good\n");
+		ft_putstr_fd("parents not good\n", 2);
 		return (1);
 	}
 	else if (and_(g) == 1)
 	{
-		printf("AND not good\n");
+		ft_putstr_fd("AND not good\n", 2);
 		return (1);
 	}
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 14:24:54 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 17:47:56 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ typedef struct s_general
 	char						**path;
 	int							status;
 	int							signaled;
-	int							in_child;
+	//int							in_child;
 	struct s_node				*node;
 	struct s_cmd				*cmd;
 	struct s_tmp				*tmp;

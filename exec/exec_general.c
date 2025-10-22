@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/22 15:52:52 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 16:16:06 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 17:47:51 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	exec(t_cmd *cmd, t_general *g)
 			pid = ft_fork();
 			if (pid == 0)
 			{
-				g->in_child = 1;
+				//g->in_child = 1;
 				exec_ast(cmd, g);
 				free_all_final(g);
 				exit(g->status);

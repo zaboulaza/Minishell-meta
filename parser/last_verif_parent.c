@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   last_verif_parent.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/14 20:58:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/04 21:08:07 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 17:41:09 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	last_verif_parent(t_cmd *cmd)
 	{
 		if (cmd_->next && cmd_->type == CMD && cmd_->next->type == SUBSHELL)
 		{
-			printf("error: CMD cannot be followed by SUBSHELL\n");
+			ft_putstr_fd("error: CMD cannot be followed by SUBSHELL\n", 2);
 			return (1);
 		}
 		else if (cmd_->next && cmd_->type == SUBSHELL
