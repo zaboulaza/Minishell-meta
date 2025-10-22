@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:50:20 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 20:18:59 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 16:17:15 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	print_pwd(t_cmd *cmd, t_general *g)
 	}
 	else
 	{
-		ft_putstr_fd("pwd: bad option: ", 2);
+		ft_putstr_fd("pwd: bad option: -", 2);
 		ft_putchar_fd(result, 2);
 		ft_putstr_fd("\n", 2);
 		g->status = 2;

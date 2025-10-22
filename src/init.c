@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:42:55 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/19 06:58:35 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/21 18:39:25 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ static int	split_env_line(char *str, char **key, char **value)
 	i = 0;
 	while (str[i] && str[i] != '=')
 		i++;
-	*key = strndup(str, i);
+	*key = ft_strndup(str, i);
 	if (!*key)
 		return (1);
 	if (str[i] == '=')

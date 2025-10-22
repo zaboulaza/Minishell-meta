@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 17:36:39 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 16:16:31 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	parse_export_arg(const char *arg, char **key, char **value)
 	eq = ft_strchr(arg, '=');
 	if (eq)
 	{
-		*key = strndup(arg, eq - arg);
+		*key = ft_strndup(arg, eq - arg);
 		if (!*key)
 			return (1);
 		*value = ft_strdup(eq + 1);

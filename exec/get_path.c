@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_path.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:29:54 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 06:44:34 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 16:15:59 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	get_path(t_general *g, int i)
 			break ;
 		current = current->next;
 	}
-	if (!current)
+	if (!current || !current->value)
 		return ;
 	paths = ft_split(current->value, ':');
 	i = -1;

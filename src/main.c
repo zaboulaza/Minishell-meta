@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 17:51:26 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 16:16:44 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	process_line(t_general *g)
 		return (free_all(g), 0);
 	add_history(g->one_line);
 	if (parsing_general(g, &g->tmp) || exec(init_ast(g->cmd, false), g))
-		return (free_all_final(g), 1);
+		return (free_all(g), 1);
 	return (print_quit(g), free_all(g), 0);
 }
 
@@ -53,9 +53,10 @@ int	main(int ac, char **av, char **env)
 	while (1)
 	{
 		init_loop(&g);
-		(1 && (ft_signal(), g.one_line = readline("mini ✗ ")));
+		(1 && (ft_signal(),
+				g.one_line = readline("\033[34;01mmini ✗ \033[00m")));
 		if (process_line(&g))
-			return (1);
+			continue ;
 	}
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 14:53:49 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 18:03:37 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 16:16:35 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,8 @@ void	print_env(t_cmd *cmds, t_general *g)
 	while (current)
 	{
 		if (current->key && current->value)
-		{
 			printf("%s=%s\n", current->key, current->value);
-			current = current->next;
-		}
+		current = current->next;
 	}
 	g->status = 0;
 }

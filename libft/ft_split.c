@@ -3,112 +3,115 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 15:30:42 by nsmail            #+#    #+#             */
-/*   Updated: 2025/07/06 13:41:17 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 16:15:40 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static void	free_all(char **tab)
+static int	count_words(char const *str, char charset)
 {
-	size_t	i;
+	int	i;
+	int	res;
+	int	state;
 
 	i = 0;
-	while (tab[i])
+	res = 0;
+	state = 0;
+	while (str[i])
 	{
-		free(tab[i]);
+		if (charset != str[i])
+		{
+			if (!state)
+			{
+				res++;
+				state = 1;
+			}
+		}
+		else
+			state = 0;
 		i++;
 	}
-	free(tab);
+	return (res);
 }
 
-static size_t	count_word(const char *s, char c)
+static int	strlen_set(char const *str, char charset, int i)
 {
-	size_t	count;
-	size_t	i;
+	int	res;
 
-	i = 0;
-	count = 0;
+	res = 0;
+	while (charset == str[i])
+		i++;
+	while (str[i] && charset != str[i])
+	{
+		res++;
+		i++;
+	}
+	return (res);
+}
+
+static char	*build_word(char const *str, char charset, int i)
+{
+	char	*res;
+	int		word_len;
+	int		j;
+
+	word_len = strlen_set(str, charset, i);
+	res = malloc((word_len + 1) * sizeof(char));
+	if (!res)
+		return (0);
+	j = 0;
+	while (charset == str[i])
+		i++;
+	while (str[i] && charset != str[i])
+	{
+		res[j] = str[i];
+		i++;
+		j++;
+	}
+	res[j] = '\0';
+	return (res);
+}
+
+static char	**ft_split_nv(char const *s, char c, char **res, int i)
+{
+	int	state;
+	int	j;
+
+	state = 0;
+	j = 0;
 	while (s[i])
 	{
-		while (s[i] && s[i] == c)
-			i++;
-		if (s[i] != c && s[i])
+		if ((c != s[i]) && !state)
 		{
-			count++;
-			while (s[i] != c && s[i])
-				i++;
+			res[j] = build_word(s, c, i);
+			if (!res[j])
+			{
+				while (j >= 0)
+					free(res[j--]);
+				return (free(res), NULL);
+			}
+			state = (j++, 1);
 		}
+		else if (c == s[i])
+			state = 0;
+		i++;
 	}
-	return (count);
-}
-
-static char	*malloc_word(char *str, char c)
-{
-	size_t	len;
-	char	*new_str;
-
-	len = 0;
-	while (*str == c)
-		str++;
-	while (str[len] != c && str[len] != '\0')
-	{
-		len++;
-	}
-	new_str = malloc(len + 1);
-	if (!new_str)
-		return (NULL);
-	ft_strlcpy(new_str, str, len + 1);
-	return (new_str);
+	return (res);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	char	**tab_g;
-	size_t	i;
+	int		nb_words;
+	char	**result;
 
-	tab_g = malloc(sizeof(char *) * (count_word(s, c) + 1));
-	if (!tab_g)
-		return (NULL);
-	tab_g[count_word(s, c)] = NULL;
-	i = 0;
-	while (*s)
-	{
-		while (*s && *s == c)
-			s++;
-		while (*s && *s != c)
-		{
-			tab_g[i] = malloc_word((char *)s, c);
-			if (!tab_g[i])
-				return (free_all(tab_g), NULL);
-			while (*s && *s != c)
-				s++;
-		}
-		i++;
-	}
-	return (tab_g);
+	nb_words = count_words(s, c);
+	result = malloc((nb_words + 1) * sizeof(char *));
+	if (!result)
+		return (0);
+	result[nb_words] = 0;
+	return (ft_split_nv(s, c, result, 0));
 }
-
-// #include <stdio.h>
-
-// int	main(void)
-// {
-// 	char	str[] = "lorem ipsum c Suspendisse";
-// 	char	c;
-// 	char	**res;
-// 	size_t	i;
-
-// 	c = ' ';
-// 	res = ft_split(str, c);
-// 	i = 0;
-// 	printf("%zu\n", count_word(str, c));
-// 	while (res[i])
-// 	{
-// 		printf("tab[%zu] = %s\n", i, res[i]);
-// 		i++;
-// 	}
-// 	return (0);
-// }

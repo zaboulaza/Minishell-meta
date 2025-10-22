@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mini.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 20:17:58 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/22 14:24:54 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -359,5 +359,6 @@ void							do_unset(t_cmd *cmd, t_general *g);
 int								ft_strcmp(const char *s1, const char *s2);
 void							print_export(t_env *env);
 t_satoi							ps_atoi(char *str);
+char							*ft_strndup(const char *s, size_t size);
 
 #endif

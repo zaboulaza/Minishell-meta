@@ -3,14 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 17:21:10 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/20 16:12:24 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/21 18:22:54 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
+
+char	*ft_strndup(const char *s, size_t size)
+{
+	size_t	i;
+	char	*sdup;
+
+	i = 0;
+	sdup = malloc(size + 1);
+	if (!sdup)
+		return (NULL);
+	while (i < size)
+	{
+		sdup[i] = s[i];
+		i++;
+	}
+	sdup[i] = '\0';
+	return (sdup);
+}
 
 t_satoi	ps_atoi(char *str)
 {

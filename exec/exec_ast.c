@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_ast.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 16:14:02 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/21 18:57:25 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,7 +126,8 @@ void	exec_subshell(t_cmd *cmd, t_general *g)
 	if (pid == 0)
 	{
 		g->one_line = ft_strdup(cmd->args[0]);
-		free_all_final(g);
+		free_cmd(g->cmd);
+		free_node(g->node);
 		g->node = NULL;
 		g->cmd = NULL;
 		if (parsing_general(g, &g->tmp) == 1)

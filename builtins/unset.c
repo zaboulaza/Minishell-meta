@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:47:10 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/20 18:13:40 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/21 18:43:55 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	unset_one(t_env **envlst, const char *key, t_general *g)
 	prev = NULL;
 	while (cur)
 	{
-		if (strcmp(cur->key, key) == 0)
+		if (ft_strcmp(cur->key, key) == 0)
 		{
 			if (prev)
 				prev->next = cur->next;
