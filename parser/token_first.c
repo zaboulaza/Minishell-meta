@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:04:26 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 17:38:49 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 18:07:54 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,11 @@ int	token_first(t_general *g)
 
 	i = 0;
 	if (quote(g) == 1)
-	{
-		ft_putstr_fd("quote not good\n", 2);
-		return (1);
-	}
+		return (ft_putstr_fd("quote not good\n", 2), 1);
 	else if (bracket(g, i) == 1)
-	{
-		ft_putstr_fd("parents not good\n", 2);
-		return (1);
-	}
+		return (ft_putstr_fd("syntax error near unexpected token ()\n", 2), 1);
 	else if (and_(g) == 1)
-	{
-		ft_putstr_fd("AND not good\n", 2);
-		return (1);
-	}
+		return (ft_putstr_fd("syntax error near unexpected token &\n", 2), 1);
 	return (0);
 }
 

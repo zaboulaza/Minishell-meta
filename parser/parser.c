@@ -6,13 +6,13 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:35:38 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 17:50:47 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 17:51:11 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int	parsing_general(t_general *g, t_tmp **tmp) //ici les redir
+int	parsing_general(t_general *g, t_tmp **tmp)
 {
 	if (token_first(g) == 1)
 		return (1);

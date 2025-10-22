@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 17:38:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 17:00:23 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 18:08:35 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	token_second(t_node **node)
 		else if (tmp->type >= PIPE && tmp->type <= AND)
 		{
 			if (team_and_or(tmp) == 0)
-				return ((ft_putstr_fd("type after && || | not good\n", 2)), 1);
+				return ((ft_putstr_fd
+					("syntax error near unexpected token | || &&\n", 2)), 1);
 		}
 		else if (token_second_norme(tmp) == 1)
 			return (1);
@@ -44,12 +45,12 @@ int	token_second_norme(t_node *tmp)
 	if (tmp->type == OPEN_PAREN)
 	{
 		if (team_open_parent(tmp) == 1)
-			return ((printf("type after open_parent not good\n")), 1);
+			return ((printf("bad type after open_parent\n")), 1);
 	}
 	if (tmp->type == CLOSE_PAREN)
 	{
 		if (team_close_parent(tmp) == 1)
-			return ((printf("type after close_parent not good\n")), 1);
+			return ((printf("bad type after close_parent\n")), 1);
 	}
 	return (0);
 }

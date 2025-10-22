@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 16:16:44 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/22 18:08:52 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static int	process_line(t_general *g)
 	if (g_signal_status != 0)
 		return (g->status = g_signal_status, 0);
 	if (!g->one_line)
-		return (printf("exit\n"), free_all_final(g), 1);
+		return (printf("exit\n"), free_all_final(g), 1); //il faut print exit ?
 	if (is_blank_line(g->one_line))
 		return (free_all(g), 0);
 	add_history(g->one_line);
