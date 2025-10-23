@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_ast.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/24 16:31:30 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 18:57:25 by lchapot          ###   ########.fr       */
+/*   Created: 2025/10/23 17:50:11 by nsmail            #+#    #+#             */
+/*   Updated: 2025/10/23 18:52:10 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,15 +42,14 @@ void	exec_and(t_cmd *cmd, t_general *g)
 	{
 		pid1 = ft_fork();
 		if (pid1 == 0)
-		{
-			exec_ast(cmd->left, g);
-			free_all_final(g);
-			exit(g->status);
-		}
+			(exec_ast(cmd->left, g), free_all_final(g), exit(g->status));
 		g->status = waitepid_and_status(pid1, g);
 	}
 	if (g->status != 0)
-		(free_all_final(g), exit(g->status));
+	{
+		free_all(g);
+		return ;
+	}
 	pid2 = ft_fork();
 	if (pid2 == 0)
 	{

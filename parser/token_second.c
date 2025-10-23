@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_second.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 17:38:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 18:08:35 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/23 18:09:19 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,14 @@ int	token_second(t_node **node)
 		if (tmp->type >= REDIR_IN && tmp->type <= HEREDOC)
 		{
 			if (team_redir(tmp) == 1)
-				return (ft_putstr_fd
-					("syntax error near unexpected token newline\n", 2), 1);
+				return (ft_putstr_fd("syntax eror ner unexpect token newline\n",
+						2), 1);
 		}
 		else if (tmp->type >= PIPE && tmp->type <= AND)
 		{
 			if (team_and_or(tmp) == 0)
-				return ((ft_putstr_fd
-					("syntax error near unexpected token | || &&\n", 2)), 1);
+				return ((ft_putstr_fd("syntax eror ner unexpect token | ||&&\n",
+							2)), 1);
 		}
 		else if (token_second_norme(tmp) == 1)
 			return (1);

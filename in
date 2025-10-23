@@ -1,0 +1,16 @@
+a.out
+build
+builtins
+exec
+ignore_leak_readline
+in
+libft
+Makefile
+MINI
+mini.h
+out
+parser
+signals
+src
+test_valgrind.sh
+todo.txt
