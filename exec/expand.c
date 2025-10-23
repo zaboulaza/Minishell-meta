@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 21:54:11 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/21 17:35:36 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 19:36:48 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ char	**expand(char **arg, t_general *g)
 	int		j;
 	char	*old_arg;
 
+	if (!arg)
+		return (NULL);
 	j = 0;
 	i = 0;
 	while (arg[i])

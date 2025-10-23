@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 17:50:00 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 06:57:16 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 21:56:49 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,10 @@
 char	*handle_heredoc_error(char *all_content, char *line, char *node)
 {
 	if (!line)
-		printf("bash: warning: here-document delimited by \
-			end-of-file (wanted `%s')\n", node);
+	{
+		printf("minishell: warning: ");
+		printf("here-document delimited by end-of-file (wanted `%s')\n", node);
+	}
 	if (g_signal_status == 130)
 	{
 		free(all_content);
@@ -49,6 +51,7 @@ char	*read_all_heredoc_lines(char *node)
 		line = readline("> ");
 		if (!line || g_signal_status == 130)
 		{
+			// printf("minishell: warning: \n");
 			all_content = handle_heredoc_error(all_content, line, node);
 			break ;
 		}

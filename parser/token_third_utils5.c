@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 17:33:51 by zaboulaza         #+#    #+#             */
-/*   Updated: 2025/10/14 18:15:15 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:15:04 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,15 +37,15 @@ char	**cpy_char_tab(char **tab)
 
 void	find_arg_norm3(t_cmd *cmd, t_tmp **tmp, t_tmp *cur)
 {
-	if (cur->heredoc_content == NULL)
+	if (cur == NULL)
 	{
 		clear_tmp(tmp);
-		cmd->type = 10;
+		cmd->type = CMD;
 	}
 	else
 	{
 		add_tmp_to_list(cmd, tmp);
-		cmd->type = 10;
+		cmd->type = CMD;
 		clear_tmp(tmp);
 	}
 }

@@ -6,7 +6,7 @@
 #    By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/21 12:55:13 by nsmail            #+#    #+#              #
-#    Updated: 2025/10/23 18:40:52 by nsmail           ###   ########.fr        #
+#    Updated: 2025/10/23 20:09:38 by nsmail           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -63,7 +63,7 @@ OBJS = $(SRCS:%.c=$(BUILDDIR)/%.o)
 DEPS = $(SRCS:%.c=$(BUILDDIR)/%.d)
 
 CC     := cc
-CFLAGS := -Wall -Wextra -Werror 
+CFLAGS := -Wall -Wextra -Werror -g3
 INCLUDE  := includes
 # Librairies
 LIBFT = libft/libft.a

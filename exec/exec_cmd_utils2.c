@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 13:32:25 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/14 16:53:27 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 20:02:39 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,14 @@ int	redir_heredoc(t_files *tmp_files, int compt)
 				ft_putstr_fd(tmp_files->heredoc_content[i], heredoc_fd[1]);
 				ft_putstr_fd("\n", heredoc_fd[1]);
 				free(tmp_files->heredoc_content[i]);
+				tmp_files->heredoc_content[i] = NULL;
 				i++;
 			}
 			close(heredoc_fd[1]);
 			dup2(heredoc_fd[0], 0);
 			close(heredoc_fd[0]);
+			free(tmp_files->heredoc_content);
+			tmp_files->heredoc_content = NULL;
 		}
 	}
 	return (compt);

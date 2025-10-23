@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:14:29 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/14 15:54:38 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:22:13 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,32 +46,59 @@ int	find_cmd_type(t_node *node)
 	return (100);
 }
 
-char	**find_arg(t_cmd *cmd, t_node *node, t_tmp **tmp)
-{
-	char	**arg;
-	t_tmp	*cur;
+// char	**find_arg(t_cmd *cmd, t_node *node, t_tmp **tmp)
+// {
+// 	char	**arg;
+// 	t_tmp	*cur;
 
-	if (node->type >= REDIR_IN && node->type <= HEREDOC)
+// 	if (node->type >= REDIR_IN && node->type <= HEREDOC)
+// 	{
+// 		while (node && (node->type >= REDIR_IN && node->type <= HEREDOC))
+// 		{
+// 			if (add_to_tmp_liste(node, tmp))
+// 				return (NULL);
+// 			node = node->next->next;
+// 			cur = *tmp;
+// 		}
+// 		if (!node || (node->type >= PIPE && node->type <= AND))
+// 			find_arg_norm3(cmd, tmp, cur);
+// 	}
+// 	else if (cmd->type != CMD && cmd->type != SUBSHELL)
+// 		return (NULL);
+// 	else if (node->type == WORD)
+// 	{
+// 		arg = find_arg_norm(cmd, node, tmp);
+// 		return (arg);
+// 	}
+// 	else if (cmd->type == SUBSHELL)
+// 		return (find_arg_norm_parent(node, cmd, tmp));
+// 	return (NULL);
+// }
+
+bool is_operator(t_cmd *cmd) {
+	return cmd->type == PIPE || cmd->type == OR || cmd->type == AND;
+}
+
+char	**find_arg(t_cmd *cmd, t_node *node)
+{
+
+	while (node && !is_operator(cmd))
 	{
-		while (node && (node->type >= REDIR_IN && node->type <= HEREDOC))
+		if (node->type == WORD)
 		{
-			if (add_to_tmp_liste(node, tmp))
-				return (NULL);
-			node = node->next->next;
-			cur = *tmp;
+			find_arg_norm(cmd, node, NULL);
 		}
-		if (!node || (node->type >= PIPE && node->type <= AND))
-			find_arg_norm3(cmd, tmp, cur);
+		else if (node->type >= REDIR_IN && node->type <= HEREDOC)
+		{
+			// Process redirection type nodes here
+		}
+		else if (node->type == OPEN_PAREN)
+		{
+			// Process subshell type nodes here
+		}
+		node = node->next;
 	}
-	else if (cmd->type != CMD && cmd->type != SUBSHELL)
-		return (NULL);
-	else if (node->type == WORD)
-	{
-		arg = find_arg_norm(cmd, node, tmp);
-		return (arg);
-	}
-	else if (cmd->type == SUBSHELL)
-		return (find_arg_norm_parent(node, cmd, tmp));
+	
 	return (NULL);
 }
 

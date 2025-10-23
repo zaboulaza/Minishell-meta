@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
+/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/27 20:57:32 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 16:16:59 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/23 21:14:22 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ int	exec_cmd(t_cmd *cmd, t_general *g)
 		compt = redir_heredoc(tmp_files, compt);
 		tmp_files = tmp_files->next;
 	}
+	if (!cmd->args)
+		return (0);
 	cmd->args = expand(cmd->args, g);
 	cmd->args = removed_quoat(cmd->args);
 	if (is_built_in(cmd) == 1)

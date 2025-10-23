@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/17 16:43:02 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/23 18:41:40 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 19:57:28 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	clear_tmp(t_tmp **tmp)
 	{
 		next = cur->next;
 		free(cur->path);
+		free_double(cur->heredoc_content);
 		free(cur);
 		cur = next;
 	}

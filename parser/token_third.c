@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:56:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/02 15:33:21 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:09:51 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,11 @@ t_cmd	*new_cmd(t_node *node, t_tmp **tmp)
 	ft_bzero(cmd, sizeof(t_cmd));
 	cmd->type = find_cmd_type(node);
 	cmd->args = find_arg(cmd, node, tmp);
+	if (cmd->type == CMD && cmd->args == NULL && cmd->files == NULL)
+	{
+		free(cmd);
+		return (NULL);
+	}
 	cmd->next = NULL;
 	return (cmd);
 }

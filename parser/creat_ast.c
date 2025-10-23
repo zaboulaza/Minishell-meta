@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 15:24:54 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 07:00:25 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 20:22:37 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ t_cmd	*creat_ast_exemple(t_cmd *operateur, bool mini_ast_pipe)
 	t_cmd	*next_operateur;
 
 	next_commande = operateur->next;
+	if (!next_commande)
+		return (operateur);
 	next_operateur = operateur->next->next;
 	if (next_operateur == NULL)
 	{

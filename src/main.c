@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 18:46:36 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 21:58:37 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,16 @@ int	main(int ac, char **av, char **env)
 			continue ;
 		}
 		add_history(g.one_line);
-		if (parsing_general(&g, &g.tmp) || exec(init_ast(g.cmd, false), &g))
-			return (free_all_final(&g), 1);
+		if (parsing_general(&g, &g.tmp))
+		{
+			free_all(&g);
+			continue ;
+		}
+		if (!g.cmd || exec(init_ast(g.cmd, false), &g))
+		{
+			free_all(&g);
+			continue ;
+		}
 		(print_quit(&g), free_all(&g));
 	}
 	return (0);
