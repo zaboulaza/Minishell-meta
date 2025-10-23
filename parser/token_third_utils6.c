@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 17:50:00 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 22:59:19 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 00:19:27 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,6 @@ char	*read_all_heredoc_lines(char *node)
 		line = readline("> ");
 		if (!line || g_signal_status == 130)
 		{
-			// printf("minishell: warning: \n");
 			all_content = handle_heredoc_error(all_content, line, node);
 			break ;
 		}

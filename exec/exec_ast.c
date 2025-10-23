@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 17:50:11 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 21:51:23 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 00:18:45 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,15 +70,14 @@ void	exec_or(t_cmd *cmd, t_general *g)
 	{
 		pid1 = ft_fork();
 		if (pid1 == 0)
-		{
-			exec_ast(cmd->left, g);
-			free_all_final(g);
-			exit(g->status);
-		}
+			(exec_ast(cmd->left, g), free_all_final(g), exit(g->status));
 		g->status = waitepid_and_status(pid1, g);
 	}
 	if (g->status == 0)
-		(free_all_final(g), exit(g->status));
+	{
+		free_all(g);
+		return ;
+	}
 	pid2 = ft_fork();
 	if (pid2 == 0)
 	{

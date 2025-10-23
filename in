@@ -8,7 +8,6 @@ libft
 Makefile
 MINI
 mini.h
-out
 parser
 signals
 src

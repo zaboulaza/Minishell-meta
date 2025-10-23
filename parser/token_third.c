@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:56:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 00:08:23 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 00:10:00 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int	add_to_cmd_liste(t_cmd **cmd, t_node *node, t_tmp **tmp)
 		return (0);
 	while (node != NULL)
 	{
-		printf("node: %s\n", node->content);
 		new = new_cmd(node);
 		if (!new)
 			return (1);
