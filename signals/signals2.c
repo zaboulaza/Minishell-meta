@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 15:35:34 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/14 15:36:11 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 23:44:43 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	heredoc_signal_handler(int sig)
 	{
 		g_signal_status = sig + 128;
 		rl_done = 1;
-		write(STDOUT_FILENO, "\n", 1);
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 15:55:59 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 19:51:43 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 23:40:07 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,9 +101,14 @@ char	**heredoc_content(char *node)
 	ft_signal_heredoc();
 	all_content = read_all_heredoc_lines(node);
 	ft_signal();
-	if (!all_content)
+	if (g_signal_status == 128 + SIGINT)
 		return (NULL);
-	result = ft_split(all_content, '\n');
+	if (all_content == NULL) {
+		result = malloc(sizeof(char *));
+		*result = NULL;
+	}
+	else
+		result = ft_split(all_content, '\n');
 	free(all_content);
 	return (result);
 }

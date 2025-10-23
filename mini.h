@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 18:52:36 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:52:20 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,6 +116,8 @@ typedef struct s_general
 // Variables globales
 extern volatile sig_atomic_t	g_signal_status;
 
+bool							is_operator_type(int type);
+
 // main.c
 ////////////////////////////////////////////////////////////////////////////
 int								main(int ac, char **av, char **env);
@@ -160,17 +162,15 @@ int								token_second_norme(t_node *tmp);
 int								token_third(t_general *g, t_tmp **tmp);
 int								add_to_cmd_liste(t_cmd **cmd, t_node *node,
 									t_tmp **tmp);
-t_cmd							*new_cmd(t_node *node, t_tmp **tmp);
+t_cmd							*new_cmd(t_node *node);
 t_node							*next_step_cmd(t_node *node);
 
 // token_third_utils.c
 t_node							*next_step_norm_cmd(t_node *node);
 int								find_cmd_type(t_node *node);
-char							**find_arg(t_cmd *cmd, t_node *node,
-									t_tmp **tmp);
+char							**find_arg(t_cmd *cmd, t_node *node);
 char							*ft_strjoin_(char *s1, char *s2);
-char							**find_arg_norm_parent(t_node *node, t_cmd *cmd,
-									t_tmp **tmp);
+char							**find_arg_norm_parent(t_node *node, t_cmd *cmd, t_tmp **tmp);
 
 // token_third_utils2.c
 size_t							count_word_(char *s, char c);
@@ -178,11 +178,9 @@ char							*malloc_word_(char *str, char c);
 char							**ft_split_(char *s, char c);
 char							*quote_norm(char *line);
 // token_third_utils3.c
-int								add_to_files_liste(t_cmd *cmd, t_node *node,
-									t_tmp **tmp);
+int	add_to_files_liste(t_cmd *cmd, t_node *node);
 t_files							*new_files(t_node *node);
-char							**find_arg_norm(t_cmd *cmd, t_node *node,
-									t_tmp **tmp);
+char							**find_arg_norm(t_cmd *cmd, t_node *node);
 int								add_to_tmp_liste(t_node *node, t_tmp **tmp);
 t_tmp							*new_tmp(t_node *node);
 // token_third_utils4.c

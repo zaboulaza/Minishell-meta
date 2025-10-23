@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:14:29 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 22:22:13 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:52:36 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,31 +75,13 @@ int	find_cmd_type(t_node *node)
 // 	return (NULL);
 // }
 
-bool is_operator(t_cmd *cmd) {
-	return cmd->type == PIPE || cmd->type == OR || cmd->type == AND;
+bool is_operator_type(int type) {
+	return type == PIPE || type == OR || type == AND;
 }
 
 char	**find_arg(t_cmd *cmd, t_node *node)
 {
-
-	while (node && !is_operator(cmd))
-	{
-		if (node->type == WORD)
-		{
-			find_arg_norm(cmd, node, NULL);
-		}
-		else if (node->type >= REDIR_IN && node->type <= HEREDOC)
-		{
-			// Process redirection type nodes here
-		}
-		else if (node->type == OPEN_PAREN)
-		{
-			// Process subshell type nodes here
-		}
-		node = node->next;
-	}
-	
-	return (NULL);
+	return (find_arg_norm(cmd, node));
 }
 
 char	**find_arg_norm_parent(t_node *node, t_cmd *cmd, t_tmp **tmp)
@@ -116,7 +98,7 @@ char	**find_arg_norm_parent(t_node *node, t_cmd *cmd, t_tmp **tmp)
 	arg[1] = NULL;
 	while (node && (node->type >= REDIR_IN && node->type <= HEREDOC))
 	{
-		if (add_to_files_liste(cmd, node, tmp))
+		if (add_to_files_liste(cmd, node))
 			return (free(arg[0]), free(arg), NULL);
 		node = node->next->next;
 	}
