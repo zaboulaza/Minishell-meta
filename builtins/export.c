@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 16:16:31 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:39:18 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,10 +68,31 @@ int	set_env_var(t_env **envlst, const char *key, const char *value)
 	return (0);
 }
 
+int	check_arg(const char *arg)
+{
+	if (arg[0] >= '0' && arg[0] <= '9')
+	{
+		ft_putstr_fd("export: ", 2);
+		ft_putstr_fd((char *)arg, 2);
+		ft_putstr_fd(": not a valid identifier\n", 2);
+		return (1);
+	}
+	if (ft_strchr(arg + 1, '-') || ft_strchr(arg + 1, '_'))
+	{
+		ft_putstr_fd("export: ", 2);
+		ft_putstr_fd((char *)arg, 2);
+		ft_putstr_fd(": not a valid identifier\n", 2);
+		return (1);	
+	}
+	return (0);
+}
+
 int	parse_export_arg(const char *arg, char **key, char **value)
 {
 	char	*eq;
 
+	if (check_arg(arg))
+		return (1);
 	eq = ft_strchr(arg, '=');
 	if (eq)
 	{
@@ -112,8 +133,10 @@ void	do_export(t_cmd *cmd, t_general *g)
 			set_env_var(&g->envlst, key, value);
 			free(key);
 			free(value);
+			g->status = 0;
 		}
+		else
+			g->status = 1;
 		i++;
 	}
-	g->status = 0;
 }

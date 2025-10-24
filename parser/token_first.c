@@ -6,30 +6,39 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:04:26 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/22 18:07:54 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 17:41:42 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int	token_first(t_general *g)
+int token_first(t_general *g)
 {
-	int	i;
+	int i;
 
 	i = 0;
 	if (quote(g) == 1)
-		return (ft_putstr_fd("quote not good\n", 2), 1);
+	{
+		printf("quote not good\n");
+		return (1);
+	}
 	else if (bracket(g, i) == 1)
-		return (ft_putstr_fd("syntax error near unexpected token ()\n", 2), 1);
+	{
+		printf("parents not good\n");
+		return (1);
+	}
 	else if (and_(g) == 1)
-		return (ft_putstr_fd("syntax error near unexpected token &\n", 2), 1);
+	{
+		printf("AND not good\n");
+		return (1);
+	}
 	return (0);
 }
 
-int	quote(t_general *g)
+int quote(t_general *g)
 {
-	int		i;
-	char	current_quote;
+	int i;
+	char current_quote;
 
 	current_quote = 0;
 	i = 0;
@@ -49,10 +58,10 @@ int	quote(t_general *g)
 	return (0);
 }
 
-int	bracket(t_general *g, int i)
+int bracket(t_general *g, int i)
 {
-	int		count;
-	char	quote;
+	int count;
+	char quote;
 
 	count = 0;
 	i = 0;
@@ -78,10 +87,10 @@ int	bracket(t_general *g, int i)
 	return (count != 0);
 }
 
-int	and_(t_general *g)
+int and_(t_general *g)
 {
-	int		i;
-	char	quote;
+	int i;
+	char quote;
 
 	i = 0;
 	while (g->one_line[i])

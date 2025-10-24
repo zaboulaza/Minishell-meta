@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 13:20:13 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/21 17:44:13 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 18:26:29 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,6 +135,8 @@ void	move_cd(t_cmd *cmd, t_general *g, int i)
 		ft_memset(g->pwd, 0, sizeof(t_pwd));
 	}
 	g->pwd->tmp = getcwd(NULL, 0);
+	if (!g->pwd->tmp)
+		return ;
 	if (i == 1 || !ft_strcmp(cmd->args[1], "--") || !ft_strcmp(cmd->args[1],
 			"~"))
 		cd_home(g);

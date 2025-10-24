@@ -6,17 +6,18 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 23:48:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 13:59:23 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:00:17 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int	add_to_files_liste(t_cmd *cmd, t_node *node)
+int add_to_files_liste(t_cmd *cmd, t_node *node, t_tmp **tmp)
 {
-	t_files	*new;
-	t_files	*tmp;
+	t_files *new;
+	t_files *tmp_;
 
+	(void)tmp;
 	new = new_files(node);
 	if (!new)
 		return (1);
@@ -24,17 +25,17 @@ int	add_to_files_liste(t_cmd *cmd, t_node *node)
 		cmd->files = new;
 	else
 	{
-		tmp = cmd->files;
-		while (tmp->next != NULL)
-			tmp = tmp->next;
-		tmp->next = new;
+		tmp_ = cmd->files;
+		while (tmp_->next != NULL)
+			tmp_ = tmp_->next;
+		tmp_->next = new;
 	}
 	return (0);
 }
 
-t_files	*new_files(t_node *node)
+t_files *new_files(t_node *node)
 {
-	t_files	*file;
+	t_files *file;
 
 	file = malloc(sizeof(t_files));
 	if (!file)
@@ -56,39 +57,39 @@ t_files	*new_files(t_node *node)
 	return (file);
 }
 
-char	**find_arg_norm(t_cmd *cmd, t_node *node)
+char **find_arg_norm(t_cmd *cmd, t_node *node, t_tmp **tmp)
 {
-	char	*tmp;
+	char *tmp_;
+	char **arg;
 
-	tmp = ft_strdup("");
-	while (node != NULL && is_operator_type(node->type) == false)
+	tmp_ = ft_strdup("");
+	while (node != NULL && node->type == WORD)
 	{
-		if (node->type == WORD)
+		tmp_ = ft_strjoin_(tmp_, node->content);
+		node = node->next;
+		if (tmp)
 		{
-			tmp = ft_strjoin_(tmp, node->content);
-			node = node->next;
+			add_tmp_to_list(cmd, tmp);
+			cmd->type = 10;
+			clear_tmp(tmp);
 		}
-		else if (node->type >= REDIR_IN && node->type <= HEREDOC)
+		while (node && (node->type >= REDIR_IN && node->type <= HEREDOC))
 		{
-			if (add_to_files_liste(cmd, node) == EXIT_FAILURE)
-				return (free(tmp), NULL);
+			add_to_files_liste(cmd, node, tmp);
 			node = node->next->next;
 		}
-		else
-			return (ft_putstr_fd("syntax error near unexpected token `('", 2),
-				free(tmp), NULL);
 	}
-	cmd->args = ft_split_(tmp, ' ');
-	if (!cmd->args)
-		return (free(tmp), NULL);
-	free(tmp);
-	return (cmd->args);
+	arg = ft_split_(tmp_, ' ');
+	if (!arg)
+		return (free(tmp_), NULL);
+	free(tmp_);
+	return (arg);
 }
 
-int	add_to_tmp_liste(t_node *node, t_tmp **tmp)
+int add_to_tmp_liste(t_node *node, t_tmp **tmp)
 {
-	t_tmp	*new;
-	t_tmp	*temp;
+	t_tmp *new;
+	t_tmp *temp;
 
 	new = new_tmp(node);
 	if (!new)
@@ -105,9 +106,9 @@ int	add_to_tmp_liste(t_node *node, t_tmp **tmp)
 	return (0);
 }
 
-t_tmp	*new_tmp(t_node *node)
+t_tmp *new_tmp(t_node *node)
 {
-	t_tmp	*file;
+	t_tmp *file;
 
 	file = malloc(sizeof(t_tmp));
 	if (!file)
