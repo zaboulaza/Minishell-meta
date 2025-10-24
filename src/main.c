@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 13:49:44 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 14:31:58 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	main_norme(t_general *g)
 {
 	(1 && (g->node = NULL, g->cmd = NULL, g->signaled = 0,
 			g_signal_status = 0));
-	(1 && (ft_signal(), g->one_line = readline("mini ✗ ")));
+	(1 && (ft_signal(), g->one_line = readline("\033[34;01mmini ✗\033[00m ")));
 	if (g_signal_status != 0)
 	{
 		g->status = g_signal_status;

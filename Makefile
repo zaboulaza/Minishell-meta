@@ -6,14 +6,13 @@
 #    By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/21 12:55:13 by nsmail            #+#    #+#              #
-#    Updated: 2025/10/24 13:44:33 by lchapot          ###   ########.fr        #
+#    Updated: 2025/10/24 14:30:51 by lchapot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 
 SRCS = src/main.c \
-	src/print_ast.c \
 	src/free.c\
 	src/free2.c\
 	src/init.c\
