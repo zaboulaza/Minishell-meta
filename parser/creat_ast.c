@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   creat_ast.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 15:24:54 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 20:22:37 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:54:57 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,10 +33,7 @@ t_cmd	*creat_ast_exemple(t_cmd *operateur, bool mini_ast_pipe)
 		return (operateur);
 	next_operateur = operateur->next->next;
 	if (next_operateur == NULL)
-	{
-		operateur->right = next_commande;
-		return (operateur);
-	}
+		return (operateur->right = next_commande, operateur);
 	if (mini_ast_pipe == true && (next_operateur->type == AND
 			|| next_operateur->type == OR))
 		return (operateur->right = next_commande, operateur);

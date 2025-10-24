@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_third_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:14:29 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 22:52:36 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 14:01:21 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,9 @@ int	find_cmd_type(t_node *node)
 // 	return (NULL);
 // }
 
-bool is_operator_type(int type) {
-	return type == PIPE || type == OR || type == AND;
+bool	is_operator_type(int type)
+{
+	return (type == PIPE || type == OR || type == AND);
 }
 
 char	**find_arg(t_cmd *cmd, t_node *node)
@@ -103,29 +104,4 @@ char	**find_arg_norm_parent(t_node *node, t_cmd *cmd, t_tmp **tmp)
 		node = node->next->next;
 	}
 	return (arg);
-}
-
-char	*ft_strjoin_(char *s1, char *s2)
-{
-	size_t	tailleg;
-	int		i;
-	size_t	j;
-	char	*s3;
-
-	if (!s1)
-		return (NULL);
-	tailleg = ft_strlen(s1) + ft_strlen(s2);
-	i = -1;
-	s3 = malloc(tailleg + 2);
-	if (!s3)
-		return (free(s1), NULL);
-	while (s1[++i])
-		s3[i] = s1[i];
-	j = 0;
-	while (s2[j])
-		s3[i++] = s2[j++];
-	s3[i] = ' ';
-	s3[i + 1] = '\0';
-	free(s1);
-	return (s3);
 }

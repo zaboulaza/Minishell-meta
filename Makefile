@@ -3,16 +3,15 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+         #
+#    By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/08/21 12:55:13 by nsmail            #+#    #+#              #
-#    Updated: 2025/10/23 23:22:49 by nsmail           ###   ########.fr        #
+#    Updated: 2025/10/24 13:44:33 by lchapot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME        = MINI
+NAME = minishell
 
-# Fichiers source
 SRCS = src/main.c \
 	src/print_ast.c \
 	src/free.c\
@@ -55,17 +54,14 @@ SRCS = src/main.c \
 	builtins/unset.c \
 	builtins/utils.c \
 
-# Dossier des objets et dépendances
 BUILDDIR = build
 
-# Objets et fichiers de dépendances dans build/
 OBJS = $(SRCS:%.c=$(BUILDDIR)/%.o)
 DEPS = $(SRCS:%.c=$(BUILDDIR)/%.d)
 
 CC     := cc
 CFLAGS := -Wall -Wextra -Werror -g3
 INCLUDE  := includes
-# Librairies
 LIBFT = libft/libft.a
 LIBFTDIR = libft/
 READLINE = -lreadline
@@ -78,7 +74,6 @@ On_Green=\033[42m
 UBlack=\033[4;30m
 Yellow=\033[0;33m
 
-# Compilation de base
 all: $(NAME)
 
 $(LIBFT):
@@ -102,16 +97,13 @@ $(NAME): $(OBJS) $(LIBFT)
 # 	@echo "🦭            🦭             🦭   "
 	@echo "$(UBlack)$(On_Green)Executable created ✔$(RESET)"
 
-# Règle générique pour compiler .c → .o dans build/
 $(BUILDDIR)/%.o: %.c Makefile mini.h
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c $< -o $@
 	@echo "$(BIG_GREEN)[OK] $(CYAN)Compilation $<$(RESET)"
 
-# Inclure les fichiers de dépendances
 -include $(DEPS)
 
-# Règles de nettoyage
 clean:
 	@$(MAKE) --no-print-directory -C $(LIBFTDIR) clean
 	@rm -rf $(BUILDDIR)

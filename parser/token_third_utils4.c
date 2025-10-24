@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_third_utils4.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 15:55:59 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 23:40:07 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:52:05 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,8 @@ char	**heredoc_content(char *node)
 	ft_signal();
 	if (g_signal_status == 128 + SIGINT)
 		return (NULL);
-	if (all_content == NULL) {
+	if (all_content == NULL)
+	{
 		result = malloc(sizeof(char *));
 		*result = NULL;
 	}

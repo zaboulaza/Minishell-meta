@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_third_utils3.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 23:48:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 00:05:19 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:59:23 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,21 +63,20 @@ char	**find_arg_norm(t_cmd *cmd, t_node *node)
 	tmp = ft_strdup("");
 	while (node != NULL && is_operator_type(node->type) == false)
 	{
-		if (node->type == WORD) {	
+		if (node->type == WORD)
+		{
 			tmp = ft_strjoin_(tmp, node->content);
 			node = node->next;
 		}
-		else if (node->type >= REDIR_IN && node->type <= HEREDOC) {
+		else if (node->type >= REDIR_IN && node->type <= HEREDOC)
+		{
 			if (add_to_files_liste(cmd, node) == EXIT_FAILURE)
 				return (free(tmp), NULL);
 			node = node->next->next;
 		}
 		else
-		{
-			ft_putstr_fd("minishell: syntax error ", STDERR_FILENO);
-			ft_putstr_fd("near unexpected token `('", STDERR_FILENO);
-			return (free(tmp), NULL);
-		}
+			return (ft_putstr_fd("syntax error near unexpected token `('", 2),
+				free(tmp), NULL);
 	}
 	cmd->args = ft_split_(tmp, ' ');
 	if (!cmd->args)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 02:57:51 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:49:44 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int	main(int ac, char **av, char **env)
 		}
 		add_history(g.one_line);
 		if (parsing_general(&g, &g.tmp) || (!g.cmd
-			|| exec(init_ast(g.cmd, false), &g)))
+				|| exec(init_ast(g.cmd, false), &g)))
 		{
 			free_all(&g);
 			continue ;

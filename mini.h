@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mini.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:14:12 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 22:52:20 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:54:27 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -245,7 +245,7 @@ int								redir_out(t_files *tmp_files);
 
 // exec_cmd_utils2.c
 int								redir_append(t_files *tmp_files);
-int								redir_heredoc(t_files *tmp_files, int compt);
+int								redir_heredoc(t_files *tmp_files, int compt, int i);
 char							**removed_quoat(char **arg);
 
 // exec_cmd_utils3.c

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/29 21:33:51 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/19 07:38:46 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 14:00:56 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ char	*ft_strjoin(char *s1, char const *s2)
 	free(s1);
 	return (s3);
 }
+
 // #include <stdio.h>
 // int	main(void)
 // {

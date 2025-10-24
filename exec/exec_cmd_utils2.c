@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd_utils2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 13:32:25 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/23 20:02:39 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:54:35 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,10 @@ int	redir_append(t_files *tmp_files)
 	return (0);
 }
 
-int	redir_heredoc(t_files *tmp_files, int compt)
+int	redir_heredoc(t_files *tmp_files, int compt, int i)
 {
 	int	heredoc_fd[2];
-	int	i;
 
-	i = 0;
 	if (tmp_files->mode == HEREDOC)
 	{
 		compt--;

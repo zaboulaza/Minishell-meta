@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_third.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
+/*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:56:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 00:10:00 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 13:56:19 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,8 @@ t_cmd	*new_cmd(t_node *node)
 		return (NULL);
 	ft_bzero(cmd, sizeof(t_cmd));
 	cmd->type = find_cmd_type(node);
-	if (is_operator_type(cmd->type) == false) {	
+	if (is_operator_type(cmd->type) == false)
+	{	
 		cmd->args = find_arg(cmd, node);
 		if (cmd->args == NULL)
 			return (free(cmd), NULL);
@@ -65,9 +66,9 @@ t_cmd	*new_cmd(t_node *node)
 			free(cmd);
 			return (NULL);
 		}
-	} else {
-		cmd->args = NULL;
 	}
+	else
+		cmd->args = NULL;
 	cmd->next = NULL;
 	return (cmd);
 }
