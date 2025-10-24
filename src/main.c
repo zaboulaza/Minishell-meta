@@ -6,7 +6,7 @@
 /*   By: nsmail <nsmail@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:24:27 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 00:26:07 by nsmail           ###   ########.fr       */
+/*   Updated: 2025/10/24 02:57:51 by nsmail           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,19 @@ static void	print_quit(t_general *g)
 		ft_putstr_fd("\n", 2);
 }
 
-void	main_norme(t_general *g)
+int	main_norme(t_general *g)
 {
 	(1 && (g->node = NULL, g->cmd = NULL, g->signaled = 0,
 			g_signal_status = 0));
 	(1 && (ft_signal(), g->one_line = readline("mini ✗ ")));
+	if (g_signal_status != 0)
+	{
+		g->status = g_signal_status;
+		free(g->one_line);
+		g->one_line = NULL;
+		return (1);
+	}
+	return (0);
 }
 
 int	main_norme1(t_general *g, int ac, char **av, char **env)
@@ -45,12 +53,8 @@ int	main(int ac, char **av, char **env)
 		return (perror("env_to_envlst"), 1);
 	while (1)
 	{
-		main_norme(&g);
-		if (g_signal_status != 0)
-		{
-			g.status = g_signal_status;
+		if (main_norme(&g))
 			continue ;
-		}
 		if (!g.one_line)
 			return (printf("exit\n"), free_all_final(&g), 0);
 		if (is_blank_line(g.one_line))
@@ -59,12 +63,8 @@ int	main(int ac, char **av, char **env)
 			continue ;
 		}
 		add_history(g.one_line);
-		if (parsing_general(&g, &g.tmp))
-		{
-			free_all(&g);
-			continue ;
-		}
-		if (!g.cmd || exec(init_ast(g.cmd, false), &g))
+		if (parsing_general(&g, &g.tmp) || (!g.cmd
+			|| exec(init_ast(g.cmd, false), &g)))
 		{
 			free_all(&g);
 			continue ;
