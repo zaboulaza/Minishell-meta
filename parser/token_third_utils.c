@@ -6,15 +6,15 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:14:29 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 18:00:11 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:49:03 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-t_node *next_step_norm_cmd(t_node *node)
+t_node	*next_step_norm_cmd(t_node *node)
 {
-	int count;
+	int	count;
 
 	count = 1;
 	node = node->next;
@@ -31,7 +31,7 @@ t_node *next_step_norm_cmd(t_node *node)
 	return (node);
 }
 
-int find_cmd_type(t_node *node)
+int	find_cmd_type(t_node *node)
 {
 	if (node->type == WORD)
 		return (CMD);
@@ -46,10 +46,10 @@ int find_cmd_type(t_node *node)
 	return (100);
 }
 
-char **find_arg(t_cmd *cmd, t_node *node, t_tmp **tmp)
+char	**find_arg(t_cmd *cmd, t_node *node, t_tmp **tmp)
 {
-	char **arg;
-	t_tmp *cur;
+	char	**arg;
+	t_tmp	*cur;
 
 	if (node->type >= REDIR_IN && node->type <= HEREDOC)
 	{
@@ -75,10 +75,10 @@ char **find_arg(t_cmd *cmd, t_node *node, t_tmp **tmp)
 	return (NULL);
 }
 
-char **find_arg_norm_parent(t_node *node, t_cmd *cmd, t_tmp **tmp)
+char	**find_arg_norm_parent(t_node *node, t_cmd *cmd, t_tmp **tmp)
 {
-	char **arg;
-	int count;
+	char	**arg;
+	int		count;
 
 	count = find_arg_norm_parent2(node);
 	arg = malloc(sizeof(char *) * 2);

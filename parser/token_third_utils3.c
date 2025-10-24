@@ -6,16 +6,16 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 23:48:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 18:00:17 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:49:43 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int add_to_files_liste(t_cmd *cmd, t_node *node, t_tmp **tmp)
+int	add_to_files_liste(t_cmd *cmd, t_node *node, t_tmp **tmp)
 {
-	t_files *new;
-	t_files *tmp_;
+	t_files	*new;
+	t_files	*tmp_;
 
 	(void)tmp;
 	new = new_files(node);
@@ -33,9 +33,9 @@ int add_to_files_liste(t_cmd *cmd, t_node *node, t_tmp **tmp)
 	return (0);
 }
 
-t_files *new_files(t_node *node)
+t_files	*new_files(t_node *node)
 {
-	t_files *file;
+	t_files	*file;
 
 	file = malloc(sizeof(t_files));
 	if (!file)
@@ -57,10 +57,10 @@ t_files *new_files(t_node *node)
 	return (file);
 }
 
-char **find_arg_norm(t_cmd *cmd, t_node *node, t_tmp **tmp)
+char	**find_arg_norm(t_cmd *cmd, t_node *node, t_tmp **tmp)
 {
-	char *tmp_;
-	char **arg;
+	char	*tmp_;
+	char	**arg;
 
 	tmp_ = ft_strdup("");
 	while (node != NULL && node->type == WORD)
@@ -86,10 +86,10 @@ char **find_arg_norm(t_cmd *cmd, t_node *node, t_tmp **tmp)
 	return (arg);
 }
 
-int add_to_tmp_liste(t_node *node, t_tmp **tmp)
+int	add_to_tmp_liste(t_node *node, t_tmp **tmp)
 {
-	t_tmp *new;
-	t_tmp *temp;
+	t_tmp	*new;
+	t_tmp	*temp;
 
 	new = new_tmp(node);
 	if (!new)
@@ -106,9 +106,9 @@ int add_to_tmp_liste(t_node *node, t_tmp **tmp)
 	return (0);
 }
 
-t_tmp *new_tmp(t_node *node)
+t_tmp	*new_tmp(t_node *node)
 {
-	t_tmp *file;
+	t_tmp	*file;
 
 	file = malloc(sizeof(t_tmp));
 	if (!file)

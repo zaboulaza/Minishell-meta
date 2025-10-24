@@ -6,15 +6,15 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 13:04:26 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 17:41:42 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:48:17 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int token_first(t_general *g)
+int	token_first(t_general *g)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (quote(g) == 1)
@@ -35,10 +35,10 @@ int token_first(t_general *g)
 	return (0);
 }
 
-int quote(t_general *g)
+int	quote(t_general *g)
 {
-	int i;
-	char current_quote;
+	int		i;
+	char	current_quote;
 
 	current_quote = 0;
 	i = 0;
@@ -58,10 +58,10 @@ int quote(t_general *g)
 	return (0);
 }
 
-int bracket(t_general *g, int i)
+int	bracket(t_general *g, int i)
 {
-	int count;
-	char quote;
+	int		count;
+	char	quote;
 
 	count = 0;
 	i = 0;
@@ -87,10 +87,10 @@ int bracket(t_general *g, int i)
 	return (count != 0);
 }
 
-int and_(t_general *g)
+int	and_(t_general *g)
 {
-	int i;
-	char quote;
+	int		i;
+	char	quote;
 
 	i = 0;
 	while (g->one_line[i])

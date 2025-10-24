@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 17:21:10 by lchapot           #+#    #+#             */
-/*   Updated: 2025/10/21 18:22:54 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:46:57 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,4 +78,15 @@ int	ft_strcmp(const char *s1, const char *s2)
 	while (s1[i] && s2[i] && s1[i] == s2[i])
 		i++;
 	return ((int)((unsigned char)s1[i] - (unsigned char)s2[i]));
+}
+
+t_env	*find_env(t_env *envlst, const char *key)
+{
+	while (envlst)
+	{
+		if (ft_strcmp(envlst->key, key) == 0)
+			return (envlst);
+		envlst = envlst->next;
+	}
+	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 06:48:24 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 18:39:18 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:47:25 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,6 @@ t_env	*new_exp_node(const char *key, const char *value)
 	}
 	node->next = NULL;
 	return (node);
-}
-
-t_env	*find_env(t_env *envlst, const char *key)
-{
-	while (envlst)
-	{
-		if (ft_strcmp(envlst->key, key) == 0)
-			return (envlst);
-		envlst = envlst->next;
-	}
-	return (NULL);
 }
 
 int	set_env_var(t_env **envlst, const char *key, const char *value)
@@ -82,7 +71,7 @@ int	check_arg(const char *arg)
 		ft_putstr_fd("export: ", 2);
 		ft_putstr_fd((char *)arg, 2);
 		ft_putstr_fd(": not a valid identifier\n", 2);
-		return (1);	
+		return (1);
 	}
 	return (0);
 }

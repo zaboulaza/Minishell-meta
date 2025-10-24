@@ -6,13 +6,13 @@
 /*   By: lchapot <lchapot@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:56:31 by nsmail            #+#    #+#             */
-/*   Updated: 2025/10/24 18:00:15 by lchapot          ###   ########.fr       */
+/*   Updated: 2025/10/24 18:51:58 by lchapot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../mini.h"
 
-int token_third(t_general *g, t_tmp **tmp)
+int	token_third(t_general *g, t_tmp **tmp)
 {
 	if (add_to_cmd_liste(&g->cmd, g->node, tmp) == 1)
 		return (1);
@@ -20,10 +20,10 @@ int token_third(t_general *g, t_tmp **tmp)
 	return (0);
 }
 
-int add_to_cmd_liste(t_cmd **cmd, t_node *node, t_tmp **tmp)
+int	add_to_cmd_liste(t_cmd **cmd, t_node *node, t_tmp **tmp)
 {
-	t_cmd *new;
-	t_cmd *tmp_;
+	t_cmd	*new;
+	t_cmd	*tmp_;
 
 	(void)tmp;
 	if (!node)
@@ -47,9 +47,9 @@ int add_to_cmd_liste(t_cmd **cmd, t_node *node, t_tmp **tmp)
 	return (0);
 }
 
-t_cmd *new_cmd(t_node *node, t_tmp **tmp)
+t_cmd	*new_cmd(t_node *node, t_tmp **tmp)
 {
-	t_cmd *cmd;
+	t_cmd	*cmd;
 
 	cmd = malloc(sizeof(t_cmd));
 	if (!cmd)
@@ -66,7 +66,7 @@ t_cmd *new_cmd(t_node *node, t_tmp **tmp)
 	return (cmd);
 }
 
-t_node *next_step_cmd(t_node *node)
+t_node	*next_step_cmd(t_node *node)
 {
 	if (node->type >= REDIR_IN && node->type <= HEREDOC)
 	{
@@ -78,15 +78,14 @@ t_node *next_step_cmd(t_node *node)
 		while (node != NULL && node->type == WORD)
 		{
 			node = node->next;
-			while (node != NULL && (node->type >= REDIR_IN && node->type <= HEREDOC))
+			while (node != NULL
+				&& (node->type >= REDIR_IN && node->type <= HEREDOC))
 				node = node->next;
 		}
 	}
 	else if (node->type == OPEN_PAREN)
 		node = next_step_norm_cmd(node);
 	else if (node->type >= PIPE && node->type <= AND)
-	{
 		node = node->next;
-	}
 	return (node);
 }
