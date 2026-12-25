@@ -70,7 +70,7 @@ void	cd_home(t_general *g)
 		ft_putstr_fd("cd: HOME not set\n", 2);
 		if (g->pwd->tmp)
 			free(g->pwd->tmp);
-		(1 && (g->pwd->tmp = NULL, g->status = 1));
+		(g->pwd->tmp = NULL, g->status = 1);
 		return ;
 	}
 	if (chdir(home) != 0)
@@ -78,12 +78,12 @@ void	cd_home(t_general *g)
 		perror("cd");
 		if (g->pwd->tmp)
 			free(g->pwd->tmp);
-		(1 && (g->pwd->tmp = NULL, g->status = 1));
+		(g->pwd->tmp = NULL, g->status = 1);
 		return ;
 	}
 	if (g->pwd->prev)
 		free(g->pwd->prev);
-	(1 && (g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL, g->status = 0));
+	(g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL, g->status = 0);
 	if (g->pwd->new)
 		free(g->pwd->new);
 	g->pwd->new = ft_strdup(g->pwd->prev);

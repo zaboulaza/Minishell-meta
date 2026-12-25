@@ -17,11 +17,6 @@ int	count_hexa_pointer(unsigned long nb)
 	int	nb_len;
 
 	nb_len = 1;
-	if (nb < 0)
-	{
-		nb_len++;
-		nb = -nb;
-	}
 	while (nb > 16)
 	{
 		nb = nb / 16;
