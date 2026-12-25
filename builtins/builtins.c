@@ -28,7 +28,30 @@ void	exec_built_in(t_cmd *cmd, t_general *g)
 		do_export(cmd, g);
 	if (!ft_strcmp(cmd->args[0], "unset"))
 		do_unset(cmd, g);
-	dup2(g->ft_in, STDIN_FILENO);
-	dup2(g->ft_out, STDOUT_FILENO);
+	restore_std(g);
 	return ;
+}
+
+void	save_std(t_cmd *cmd, t_general *g)
+{
+	if (!is_built_in(cmd))
+		return ;
+	g->ft_in = dup(STDIN_FILENO);
+	g->ft_out = dup(STDOUT_FILENO);
+}
+
+void	restore_std(t_general *g)
+{
+	if (g->ft_in != -1)
+	{
+		dup2(g->ft_in, STDIN_FILENO);
+		close(g->ft_in);
+		g->ft_in = -1;
+	}
+	if (g->ft_out != -1)
+	{
+		dup2(g->ft_out, STDOUT_FILENO);
+		close(g->ft_out);
+		g->ft_out = -1;
+	}
 }

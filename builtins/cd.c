@@ -37,7 +37,7 @@ void	change_cd(t_general *g, int flag)
 {
 	if (flag == 1)
 	{
-		printf("%s\n", g->pwd->prev);
+		ft_putendl_fd(g->pwd->prev, 1);
 		if (g->pwd->prev)
 			free(g->pwd->prev);
 		g->pwd->prev = g->pwd->tmp;

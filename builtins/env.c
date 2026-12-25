@@ -42,7 +42,11 @@ void	print_env(t_cmd *cmds, t_general *g)
 	while (current)
 	{
 		if (current->key && current->value)
-			printf("%s=%s\n", current->key, current->value);
+		{
+			ft_putstr_fd(current->key, 1);
+			ft_putchar_fd('=', 1);
+			ft_putendl_fd(current->value, 1);
+		}
 		current = current->next;
 	}
 	g->status = 0;

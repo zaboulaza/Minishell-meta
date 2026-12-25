@@ -37,7 +37,9 @@ int	print_pwd(t_cmd *cmd, t_general *g)
 	if (!result)
 	{
 		pwd = getcwd(NULL, 0);
-		printf("%s\n", pwd);
+		if (!pwd)
+			return (perror("pwd"), g->status = 1, 0);
+		ft_putendl_fd(pwd, 1);
 		return (free(pwd), g->status = 0, 0);
 	}
 	else

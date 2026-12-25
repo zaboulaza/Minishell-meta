@@ -19,6 +19,8 @@ void	creat_struct(t_general *g, int ac, char **av, char **env)
 	g->av = av;
 	g->env = env;
 	g->node = NULL;
+	g->ft_in = -1;
+	g->ft_out = -1;
 	g->pwd = malloc(sizeof(t_pwd));
 	if (!g->pwd)
 		exit(1);

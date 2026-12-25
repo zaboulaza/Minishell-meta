@@ -62,10 +62,15 @@ void	print_export(t_env *env)
 {
 	while (env)
 	{
-		printf("export %s", env->key);
+		ft_putstr_fd("export ", 1);
+		ft_putstr_fd(env->key, 1);
 		if (env->value)
-			printf("=\"%s\"", env->value);
-		printf("\n");
+		{
+			ft_putstr_fd("=\"", 1);
+			ft_putstr_fd(env->value, 1);
+			ft_putchar_fd('"', 1);
+		}
+		ft_putchar_fd('\n', 1);
 		env = env->next;
 	}
 }

@@ -320,6 +320,8 @@ t_env							*env_to_envlst(char **envp);
 int								is_blank_line(const char *s);
 /*BUILT INS*/
 void							exec_built_in(t_cmd *cmd, t_general *g);
+void							save_std(t_cmd *cmd, t_general *g);
+void							restore_std(t_general *g);
 
 void							err_cd(t_cmd *cmd, t_general *g, int flag);
 void							change_cd(t_general *g, int flag);

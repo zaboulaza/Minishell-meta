@@ -33,10 +33,11 @@ int	exec_cmd(t_cmd *cmd, t_general *g)
 
 	tmp_files = cmd->files;
 	compt = compt_heredoc(cmd);
+	save_std(cmd, g);
 	while (tmp_files)
 	{
 		if (redir_g(tmp_files, g) == 1)
-			return (1);
+			return (restore_std(g), 1);
 		compt = redir_heredoc(tmp_files, compt, 0);
 		tmp_files = tmp_files->next;
 	}
