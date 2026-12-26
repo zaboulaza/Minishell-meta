@@ -24,7 +24,10 @@ static void	print_quit(t_general *g)
 
 int	main_norme(t_general *g)
 {
-	(g->node = NULL, g->cmd = NULL, g->signaled = 0, g_signal_status = 0);
+	g->node = NULL;
+	g->cmd = NULL;
+	g->signaled = 0;
+	g_signal_status = 0;
 	(1 && (ft_signal(), g->one_line = readline("\033[34;01mmini ✗\033[00m ")));
 	if (g_signal_status != 0)
 	{

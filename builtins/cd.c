@@ -65,27 +65,22 @@ void	cd_home(t_general *g)
 	char	*home;
 
 	home = get_env_value(g, "HOME");
-	if (!home)
+	if (!home || chdir(home) != 0)
 	{
-		ft_putstr_fd("cd: HOME not set\n", 2);
-		if (g->pwd->tmp)
-			free(g->pwd->tmp);
-		(g->pwd->tmp = NULL, g->status = 1);
+		if (!home)
+			ft_putstr_fd("cd: HOME not set\n", 2);
+		else
+			perror("cd");
+		free(g->pwd->tmp);
+		g->pwd->tmp = NULL;
+		g->status = 1;
 		return ;
 	}
-	if (chdir(home) != 0)
-	{
-		perror("cd");
-		if (g->pwd->tmp)
-			free(g->pwd->tmp);
-		(g->pwd->tmp = NULL, g->status = 1);
-		return ;
-	}
-	if (g->pwd->prev)
-		free(g->pwd->prev);
-	(g->pwd->prev = g->pwd->tmp, g->pwd->tmp = NULL, g->status = 0);
-	if (g->pwd->new)
-		free(g->pwd->new);
+	free(g->pwd->prev);
+	g->pwd->prev = g->pwd->tmp;
+	g->pwd->tmp = NULL;
+	g->status = 0;
+	free(g->pwd->new);
 	g->pwd->new = ft_strdup(g->pwd->prev);
 }
 
